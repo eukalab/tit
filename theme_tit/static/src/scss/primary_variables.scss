@@ -1,0 +1,41 @@
+// 티아이티솔루션 테마 색과 글꼴. 글꼴 파일은 static/src/css/fonts.css 에서 불러옴.
+
+$o-theme-font-configs: (
+    'Pretendard': (
+        'family': ('Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif),
+    ),
+);
+
+// 원본 색: 주황 #FF5A0A, 검정 #131416, 밝은 회색 #ECEDEC
+$o-color-palettes: map-merge($o-color-palettes, (
+    'tit': (
+        'o-color-1': #FF5A0A,
+        'o-color-2': #131416,
+        'o-color-3': #ECEDEC,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #131416,
+        'menu': 5,
+        'footer': 5,
+        'copyright': 5,
+    ),
+));
+
+$o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'tit');
+
+$o-website-values-palettes: (
+    (
+        'color-palettes-name': 'tit',
+
+        'font': 'Pretendard',
+        'headings-font': 'Pretendard',
+        'navbar-font': 'Pretendard',
+        'buttons-font': 'Pretendard',
+
+        'btn-border-radius': .75rem,
+        'btn-border-radius-sm': .625rem,
+        'btn-border-radius-lg': .75rem,
+        'input-border-radius': .625rem,
+        'input-border-radius-sm': .625rem,
+        'input-border-radius-lg': .625rem,
+    ),
+);

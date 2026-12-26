@@ -1,0 +1,167 @@
+/* 쇼핑몰: 구매하기, 상품 상세, 장바구니와 주문 */
+.tit-step{display:inline-flex;align-items:center;border:1.5px solid #C9CBCC;border-radius:10px;background:#fff;color:#131416}
+.tit-step button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;line-height:1}
+.tit-step output{min-width:32px;text-align:center;font-weight:700}
+.tit-locked{font-weight:700;font-size:16px;color:inherit}
+
+/* 구매하기 */
+.tit-shop{padding-bottom:88px}
+.tit-shop #o_wsale_container{max-width:none;padding:0 var(--px)}
+.tit-shop .o_wsale_products_main_row{display:flex;flex-wrap:wrap!important;align-items:flex-start;gap:0 28px;margin:0}
+.tit-shop .o_wsale_products_main_row>*{padding:0}
+.tit-shop #products_grid{flex:999 1 600px;min-width:0;width:auto}
+.tit-shop #o_wsale_products_header{padding:52px 0 32px!important}
+.tit-shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px 40px}
+.tit-shop-head label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:600}
+.tit-shop-head select{width:300px;max-width:100%;height:52px;font-weight:600;background-color:#fff}
+.tit-shop .products_header:not(:has(.o_wsale_products_header_search_form_container,.dropdown,.btn)){display:none!important}
+.tit-shop .oe_product{border:0!important}
+.tit-shop .oe_product_cart{position:relative;flex-direction:column;padding:0!important;border:0!important;border-radius:20px!important;overflow:hidden;background:#fff!important;box-shadow:none!important}
+.tit-shop .oe_product_cart.tit-fit{box-shadow:0 0 0 3px #FF5A0A!important}
+.tit-shop .tit-fit::before{content:"이 차종에 맞아요";position:absolute;z-index:2;left:16px;top:16px;padding:4px 12px;border-radius:14px;background:#FF5A0A;font-weight:700;font-size:14px}
+.tit-shop .oe_product_image{height:210px;margin:0!important;padding:18px;background:#fff!important;border-radius:0!important;aspect-ratio:auto!important;width:100%!important}
+.tit-shop .oe_product_image_link,.tit-shop .oe_product_image_img_wrapper{display:block;height:100%!important;width:100%;aspect-ratio:auto!important;background:none!important}
+.tit-shop .oe_product_image_img{width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important}
+.tit-shop .oe_product_image_img_wrapper_secondary{display:none!important}
+.tit-shop .o_wsale_product_information{display:flex;flex-direction:column;padding:4px 24px 24px!important}
+.tit-shop .o_wsale_product_info_attributes_wrapper{flex:1}
+.tit-shop .o_wsale_products_item_title{margin:0 0 8px;font-weight:700;font-size:20px;line-height:1.35;letter-spacing:-.025em}
+.tit-shop .o_wsale_products_item_title a{color:#131416}
+#wrapwrap .tit-shop .oe_subdescription{font-size:15px;line-height:1.5;color:#55595F!important}
+#wrapwrap .tit-shop .oe_subdescription *{margin:0;font-size:inherit;color:inherit!important}
+.tit-shop .o_wsale_product_sub{display:block!important;margin-top:8px}
+.tit-shop .product_price{display:block!important;min-height:29px;font-size:24px;line-height:1.2;letter-spacing:-.03em}
+.tit-shop .product_price .fw-bold{font-weight:800!important;font-size:inherit}
+.tit-shop .o_wsale_product_btn{position:static!important;width:100%;margin-top:14px;opacity:1!important;transform:none!important;visibility:visible!important}
+.tit-shop .o_wsale_product_action_row{display:flex!important;justify-content:space-between;gap:10px;width:100%;padding:0!important;margin:0!important}
+.tit-shop .o_wsale_product_btn .btn{display:inline-flex!important;align-items:center;justify-content:center;width:auto;min-height:47px;padding:0 22px!important;border-radius:12px!important;font-size:16.5px;opacity:1!important}
+.tit-shop .o_wsale_product_btn [name=add_to_cart]{flex:none;border-color:#131416;background:#131416;color:#fff}
+.tit-shop .o_wsale_product_btn [name=add_to_cart] .oi{display:none}
+.tit-shop .o_wsale_product_btn .o_label{display:inline!important;margin:0!important;font-size:inherit!important}
+.tit-shop .o_wsale_product_btn a.btn{flex:1}
+/* 대표 상품 (2x1 크기) */
+.tit-shop .oe_product_size_stretch{grid-column:1/-1}
+.tit-shop .oe_product_size_stretch .oe_product_cart{flex-flow:row wrap;background:#FF5A0A!important}
+.tit-shop .oe_product_size_stretch .o_wsale_product_information>*{flex:none!important}
+.tit-shop .oe_product_size_stretch .oe_product_image{flex:1 0 50%!important;width:auto!important;height:348px;padding:28px 20px 28px 32px;background:none!important}
+.tit-shop .oe_product_size_stretch .o_wsale_product_information{flex:1 1 320px;justify-content:center;padding:32px!important}
+.tit-shop .oe_product_size_stretch .o_wsale_product_info_attributes_wrapper{flex:none}
+.tit-shop .oe_product_size_stretch .o_wsale_products_item_title{max-width:7em;margin-bottom:14px;font-weight:800;font-size:clamp(28px,2.5vw,36px);line-height:1.2;letter-spacing:-.035em}
+#wrapwrap .tit-shop .oe_product_size_stretch .oe_subdescription{font-size:16px;font-weight:500;color:#131416!important}
+.tit-shop .oe_product_size_stretch .product_price{font-size:32px}
+.tit-shop .oe_product_size_stretch .o_wsale_product_action_row{justify-content:flex-start}
+.tit-shop .oe_product_size_stretch a.btn{flex:none}
+/* 세트 */
+.tit-sets{margin-top:20px;padding:28px 28px 14px}
+.tit-sets ul{list-style:none;margin:14px 0 0;padding:0}
+.tit-sets li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:14px 0;border-top:1px solid #DFE0E0}
+.tit-sets li>span{flex:1 1 260px}
+.tit-sets li strong{display:block;font-weight:700;font-size:17px}
+.tit-sets li small{font-size:15px;color:#55595F}
+.tit-sets li b{font-size:18px}
+.tit-sets .btn{min-height:46px;padding:0 20px}
+.tit-shop #products_grid>.tit-help{margin:28px 0 0}
+.tit-shop #o_wsale_pager{padding:0!important}
+/* 오른쪽 장바구니 */
+.tit-aside{flex:1 1 340px;min-width:0;align-self:stretch;margin-top:var(--tit-aside-top,146px)}
+.tit-aside .tit-card{position:sticky;top:20px;padding:26px}
+.tit-aside h2 em{font-style:normal;color:#B83A00}
+.tit-aside p{margin:14px 0 20px;color:#3F4349}
+.tit-aside ul{list-style:none;margin:14px 0 18px;padding:0}
+.tit-aside li{padding:16px 0;border-bottom:1px solid #DFE0E0}
+.tit-aside li>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tit-aside li>div+div{margin-top:10px}
+.tit-aside li strong{font-weight:600}
+.tit-aside li b{white-space:nowrap}
+.tit-del{min-height:44px;padding:0 6px;border:0;background:none;color:#55595F;font-size:15px;text-decoration:underline}
+.tit-aside dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0;font-size:15.5px}
+.tit-aside dt{font-weight:400;color:#55595F}
+.tit-aside dd{margin:0;text-align:right}
+.tit-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding-top:16px;border-top:1.5px solid #131416;font-weight:700}
+.tit-total strong{font-weight:800;font-size:26px;letter-spacing:-.03em}
+.tit-aside .btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px}
+.tit-aside .tit-order{min-height:58px;margin-top:20px;font-size:18px}
+.tit-mbar{display:none}
+
+/* 상품 상세 */
+.tit-product{padding-bottom:88px}
+.tit-product #product_detail{max-width:none;padding:16px var(--px) 0!important;margin-top:0!important;margin-bottom:0!important}
+.tit-product #product_detail>.container,.tit-product #o_wsale_product_details_content{max-width:none;padding-inline:0}
+.tit-product .breadcrumb{font-size:15px}
+.tit-product .breadcrumb a{color:#55595F;text-decoration:underline}
+.tit-product #product_detail_main{margin-inline:0;padding-inline:0}
+.tit-product #product_detail_main>*{padding-right:0}
+.tit-product .o_wsale_product_images{padding-left:0}
+.tit-product #o_wsale_product_cta_section{max-width:none;padding-top:0!important;border:0!important}
+.tit-product #contact_us_wrapper{width:100%}
+@media (max-width:991px){.tit-product #product_details{padding-left:0}}
+.tit-product #o-carousel-product{height:auto!important;max-height:none!important}
+.tit-product .o_carousel_product_outer{border-radius:20px;background:#fff;aspect-ratio:5/4;height:auto!important}
+.tit-product .product_detail_img{object-fit:contain!important;padding:8%}
+.tit-product .o_carousel_product_indicators ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;margin:0;padding:12px 0 0!important}
+.tit-product .o_carousel_product_indicators li{width:100%!important;height:auto!important;aspect-ratio:5/4;margin:0!important;border:0!important;border-radius:12px!important;overflow:hidden;background:#fff;opacity:1!important;text-indent:0}
+.tit-product .o_carousel_product_indicators li.active{box-shadow:0 0 0 3px #131416}
+.tit-product .o_carousel_product_indicators li>div{display:block!important;height:100%}
+.tit-product .o_carousel_product_indicators img{display:block!important;opacity:1!important;visibility:visible!important;object-fit:contain!important;padding:6%}
+/* 대표 상품의 첫 사진(투명 배경)은 주황 바탕 */
+.tit-product[data-featured] .carousel-item:first-child,.tit-product[data-featured] .o_carousel_product_indicators li:first-child{background:#FF5A0A}
+.tit-cert{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700}
+.tit-product h1{font-size:clamp(32px,3.1vw,46px)!important}
+.tit-product .oe_price{font-weight:800;font-size:34px;letter-spacing:-.03em}
+.tit-extras{margin:0;padding:0;border:0}
+.tit-extras legend{margin-bottom:12px;font-weight:700;font-size:17px}
+.tit-extras label{display:flex;align-items:center;gap:14px;min-height:64px;margin-bottom:8px;padding:10px 18px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px #D3D5D5;cursor:pointer}
+.tit-extras label:has(:checked){box-shadow:inset 0 0 0 2px #131416}
+.tit-extras label:focus-within{outline:3px solid #131416;outline-offset:2px}
+.tit-extras input{flex:none;appearance:none;width:20px;height:20px;margin:0;border:1.5px solid #131416;border-radius:50%;background:#fff;outline:0}
+.tit-extras input:checked{border-width:6px}
+.tit-extras span{flex:1;line-height:1.4}
+.tit-extras strong{display:block;font-weight:700}
+.tit-extras small{font-size:14.5px;color:#55595F}
+.tit-extras b{white-space:nowrap}
+.tit-sum{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin:20px 0 14px;padding-top:18px;border-top:1.5px solid #131416;color:#55595F}
+.tit-sum strong{font-weight:800;font-size:30px;letter-spacing:-.03em;color:#131416}
+.tit-product #o_wsale_cta_wrapper,.tit-product #add_to_cart_wrap{width:100%!important;gap:10px!important}
+.tit-product #o_wsale_cta_wrapper .btn:not(.btn-link){flex:1 1 180px;width:auto!important;min-height:58px;display:inline-flex;align-items:center;justify-content:center;font-size:17.5px}
+.tit-product #add_to_cart_wrap .btn .oi[data-icon=shopping_cart],.tit-product #add_to_cart_wrap .btn .oi[data-icon=flash_on]{display:none}
+#wrapwrap .tit-product #add_to_cart_wrap [data-action=add_to_cart]{border:1.5px solid #131416;background:#fff;color:#131416}
+#wrapwrap .tit-product #add_to_cart_wrap [data-action=buy_now]{border-color:#FF5A0A;background:#FF5A0A;color:#131416}
+.tit-product .css_quantity{height:58px;border:1.5px solid #C9CBCC!important;border-radius:12px;background:#fff}
+.tit-desc{border:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px 56px;margin-top:40px;padding:0 var(--px)}
+.tit-desc table{width:100%;margin-top:10px}
+.tit-desc th,.tit-desc td{padding:14px 12px 14px 0;border-bottom:1px solid #D3D5D5;vertical-align:top;font-weight:600}
+.tit-desc th{width:30%;color:#55595F}
+.tit-desc tr:last-child>*{border-bottom:0}
+.tit-desc p{margin:14px 0 0;font-size:15px;color:#55595F}
+.tit-desc .tit-banner{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;background:#131416;color:#fff}
+.tit-desc .tit-banner p{margin-top:6px;font-size:16px;color:#D5D7DA}
+.tit-desc .tit-banner .btn{padding:13px 24px}
+
+/* 장바구니와 주문 단계 */
+.o_website_sale_checkout .oe_website_sale{max-width:none;padding:20px var(--px) 60px!important}
+.o_website_sale_checkout .oe_cart,.o_website_sale_checkout .o_total_card{border:0;border-radius:20px;background:#fff}
+.o_website_sale_checkout .oe_cart{padding:clamp(22px,2.3vw,32px)}
+.o_website_sale_checkout .row:has(>.oe_cart){--gutter-x:28px;row-gap:20px;margin-inline:0}
+.o_website_sale_checkout .o_wsale_shorter_cart_summary{padding-right:0;margin-left:0}
+@media (min-width:992px){.o_website_sale_checkout .o_wsale_shorter_cart_summary{width:368px}}
+.o_website_sale_checkout h3,.o_website_sale_checkout h4{font-weight:800;letter-spacing:-.03em}
+.o_website_sale_checkout #shop_cart h4{font-size:clamp(24px,2.1vw,30px)}
+.o_website_sale_checkout .o_total_card .btn-primary{min-height:58px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.o_website_sale_checkout [name=o_order_total] strong{font-weight:800;font-size:22px;letter-spacing:-.03em}
+.o_website_sale_checkout .form-control,.o_website_sale_checkout .form-select{border-width:1.5px}
+
+@media (max-width:991px){
+.tit-aside{flex-basis:100%;margin-top:20px}
+.o_website_sale_checkout .o_total_card .card-body{padding:22px!important}
+.o_website_sale_checkout .o_wsale_shorter_cart_summary{padding-left:0}
+}
+@media (max-width:760px){
+.tit-shop .o_wsale_products_grid_table{grid-template-columns:minmax(0,1fr)!important}
+.tit-shop .oe_product{grid-column:1/-1!important}
+.tit-shop .oe_product_size_stretch .oe_product_image{height:260px;flex-basis:100%;padding:24px 24px 0}
+.tit-mbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1.5px solid #131416;background:#fff}
+.tit-mbar small{display:block;color:#55595F}
+.tit-mbar strong{font-weight:800;font-size:19px}
+.tit-mbar .btn{margin:0;padding:0 24px}
+.tit-shop:has(.tit-mbar){padding-bottom:110px}
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- 테마를 고른 웹사이트에만 적용되는 에셋 -->
+
+<asset id="theme_tit.primary_variables_scss" name="TIT primary variables">
+    <field name="key">theme_tit.primary_variables_scss</field>
+    <bundle>web._assets_primary_variables</bundle>
+    <path>theme_tit/static/src/scss/primary_variables.scss</path>
+</asset>
+
+<asset id="theme_tit.fonts_css" name="TIT fonts">
+    <field name="key">theme_tit.fonts_css</field>
+    <bundle>web.assets_frontend</bundle>
+    <path>theme_tit/static/src/css/fonts.css</path>
+</asset>
+
+<asset id="theme_tit.layout_css" name="TIT layout">
+    <field name="key">theme_tit.layout_css</field>
+    <bundle>web.assets_frontend</bundle>
+    <path>theme_tit/static/src/css/layout.css</path>
+</asset>
+
+<asset id="theme_tit.home_css" name="TIT home">
+    <field name="key">theme_tit.home_css</field>
+    <bundle>web.assets_frontend</bundle>
+    <path>theme_tit/static/src/css/home.css</path>
+</asset>
+
+<asset id="theme_tit.shop_css" name="TIT shop">
+    <field name="key">theme_tit.shop_css</field>
+    <bundle>web.assets_frontend</bundle>
+    <path>theme_tit/static/src/css/shop.css</path>
+</asset>
+
+<asset id="theme_tit.stores_js" name="TIT store list">
+    <field name="key">theme_tit.stores_js</field>
+    <bundle>web.assets_frontend</bundle>
+    <path>theme_tit/static/src/js/stores.js</path>
+</asset>
+
+<asset id="theme_tit.home_js" name="TIT home interactions">
+    <field name="key">theme_tit.home_js</field>
+    <bundle>web.assets_frontend</bundle>
+    <path>theme_tit/static/src/js/home.js</path>
+</asset>
+
+<asset id="theme_tit.shop_js" name="TIT shop interactions">
+    <field name="key">theme_tit.shop_js</field>
+    <bundle>web.assets_frontend</bundle>
+    <path>theme_tit/static/src/js/shop.js</path>
+</asset>
+
+</odoo>

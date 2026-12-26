@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--
+    구매하기 (/shop)
+    - 가로로 넓은 주황 카드: 웹사이트 편집기에서 상품 크기를 2x1 로 둔 상품
+    - 차종 선택: 차종마다 상품 태그 이름(L형 / T형 / 엔진가드)을 정해 두고, 그 태그가 붙은 상품을 강조
+    - 한 번에 담기: 상품의 '액세서리 상품'에 넣은 상품과 짝지어 보여 줌
+-->
+<template id="shop" inherit_id="website_sale.products" name="TIT Shop">
+    <xpath expr="//div[@id='wrap']" position="attributes">
+        <attribute name="class" add="tit-page tit-shop" separator=" "/>
+    </xpath>
+    <xpath expr="//div[hasclass('o_wsale_shop_title')]" position="replace">
+        <div t-if="not category and not search" class="tit-shop-head">
+            <h1>구매하기</h1>
+            <label>장착할 차종
+                <select class="form-select tit-model">
+                    <option value="">차종을 고르면 맞는 브라켓 표시</option>
+                    <option value="L형">PCX 125/150</option>
+                    <option value="L형">포르자 300/350</option>
+                    <option value="L형">헌터커브 125</option>
+                    <option value="L형">MSX 125</option>
+                    <option value="L형">몽키 125 (인젝션)</option>
+                    <option value="L형">UHR 125</option>
+                    <option value="L형">커브 · 벤리 · 비전 110</option>
+                    <option value="T형">XMAX 300 (22년까지)</option>
+                    <option value="T형">NMAX 125/155</option>
+                    <option value="T형">TMAX 530 (DX 제외)</option>
+                    <option value="T형">에어록스 125/155</option>
+                    <option value="엔진가드">네이키드 (엔진가드 장착)</option>
+                    <option value="엔진가드">엔듀로 (엔진가드 장착)</option>
+                    <option value="엔진가드">아메리칸 크루저 (순정 엔진가드)</option>
+                </select>
+            </label>
+        </div>
+    </xpath>
+    <xpath expr="//div[@id='o_wsale_pager']" position="before">
+        <t t-if="products and not search" t-call="theme_tit.shop_sets"/>
+        <p t-if="products" class="tit-help">표시 가격은 거래처 공급가이며 부가세 별도입니다. 브라켓에는 안개등이 포함되지 않습니다.</p>
+    </xpath>
+    <xpath expr="//div[@id='products_grid']" position="after">
+        <t t-call="theme_tit.shop_aside"/>
+    </xpath>
+</template>
+
+<template id="shop_sets" name="TIT Shop Sets">
+    <t t-foreach="products" t-as="main">
+        <t t-set="main_variant" t-value="main.product_variant_id"/>
+        <!-- 로그인한 거래처는 비공개 상품을 읽을 수 없으므로 공개 상품만 -->
+        <t t-set="extras" t-value="main.sudo().accessory_product_ids.filtered(lambda p: p.website_published and p.sale_ok).sorted(lambda p: p.website_sequence).sudo(False)"/>
+        <section t-if="extras and len(main.product_variant_ids) == 1" class="tit-card tit-sets">
+            <h2>안개등과 브라켓 한 번에 담기</h2>
+            <t t-set="locked" t-value="website._tit_price_locked()"/>
+            <t t-set="main_price" t-value="main_variant._get_combination_info_variant()['price']"/>
+            <ul>
+                <li t-foreach="extras" t-as="extra">
+                    <span><strong t-out="main.name + ' + ' + extra.name"/><small t-out="extra.description_sale"/></span>
+                    <t t-if="locked"><a href="/web/login">로그인 후 확인</a></t>
+                    <t t-else="">
+                        <b t-out="main_price + extra._get_combination_info_variant()['price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                        <button type="button" class="btn btn-outline-secondary tit-add-set"
+                                t-att-data-template="main.id" t-att-data-product="main_variant.id"
+                                t-att-data-extra-template="extra.product_tmpl_id.id" t-att-data-extra-product="extra.id">세트 담기</button>
+                    </t>
+                </li>
+            </ul>
+        </section>
+    </t>
+</template>
+
+<!-- 오른쪽 장바구니. 담거나 수량을 바꾸면 shop.js 가 이 부분만 새로 불러옴 -->
+<template id="shop_aside" name="TIT Shop Cart Aside">
+    <t t-set="tit_cart" t-value="request.cart"/>
+    <aside class="tit-aside o_not_editable" aria-label="장바구니 요약">
+        <div t-if="website._tit_price_locked()" class="tit-card">
+            <h2>거래처 전용 구매</h2>
+            <p>사업자 확인을 마친 거래처는 공급가로 바로 주문할 수 있습니다.</p>
+            <a class="btn btn-secondary w-100" href="/web/login?redirect=/shop">로그인</a>
+            <a class="btn btn-primary w-100" href="/signup">거래처 회원가입</a>
+        </div>
+        <div t-else="" class="tit-card">
+            <h2 aria-live="polite">장바구니 <em t-out="tit_cart.cart_quantity or 0"/></h2>
+            <p t-if="not tit_cart or not tit_cart.website_order_line">담은 상품이 없습니다. 상품에서 수량을 고르고 담기를 누르세요.</p>
+            <t t-else="">
+                <ul>
+                    <li t-foreach="tit_cart.website_order_line" t-as="line">
+                        <div><strong t-out="line.name_short"/><b t-out="line._get_cart_display_price()" t-options="{'widget': 'monetary', 'display_currency': tit_cart.currency_id}"/></div>
+                        <div t-if="line._is_sellable()">
+                            <span class="tit-step" t-att-data-line="line.id">
+                                <button type="button" data-step="-1" t-attf-aria-label="{{line.name_short}} 수량 줄이기">−</button>
+                                <output t-out="int(line._get_displayed_quantity())"/>
+                                <button type="button" data-step="1" t-attf-aria-label="{{line.name_short}} 수량 늘리기">+</button>
+                            </span>
+                            <button type="button" class="tit-del" t-att-data-line="line.id">삭제</button>
+                        </div>
+                    </li>
+                </ul>
+                <dl>
+                    <dt>공급가액</dt><dd t-out="tit_cart.amount_untaxed - (tit_cart.amount_delivery if tit_cart.carrier_id else 0)" t-options="{'widget': 'monetary', 'display_currency': tit_cart.currency_id}"/>
+                    <dt>부가세</dt><dd t-out="tit_cart.amount_tax" t-options="{'widget': 'monetary', 'display_currency': tit_cart.currency_id}"/>
+                    <dt>배송비</dt>
+                    <dd t-if="tit_cart.carrier_id" t-out="tit_cart.amount_delivery" t-options="{'widget': 'monetary', 'display_currency': tit_cart.currency_id}"/>
+                    <dd t-else="">주문 단계에서 확인</dd>
+                </dl>
+                <div class="tit-total"><span>총 결제금액</span><strong t-out="tit_cart.amount_total" t-options="{'widget': 'monetary', 'display_currency': tit_cart.currency_id}"/></div>
+                <a class="btn btn-primary w-100 tit-order" href="/shop/cart">주문하기</a>
+            </t>
+        </div>
+        <div t-if="tit_cart and tit_cart.website_order_line and not website._tit_price_locked()" class="tit-mbar">
+            <span><small>장바구니 <t t-out="tit_cart.cart_quantity"/></small><strong t-out="tit_cart.amount_total" t-options="{'widget': 'monetary', 'display_currency': tit_cart.currency_id}"/></span>
+            <a class="btn btn-primary" href="/shop/cart">주문하기</a>
+        </div>
+    </aside>
+</template>
+
+<!-- 상품 카드 -->
+<template id="products_item" inherit_id="website_sale.products_item" name="TIT Product Card">
+    <xpath expr="//article" position="attributes">
+        <attribute name="t-att-data-tit-tags">','.join(product.sudo().product_tag_ids.mapped('name'))</attribute>
+    </xpath>
+    <xpath expr="//div[hasclass('product_price')]" position="inside">
+        <a t-if="website._tit_price_locked()" class="tit-locked" href="/web/login?redirect=/shop">로그인 후 공급가 확인</a>
+    </xpath>
+</template>
+
+<template id="shop_product_buttons" inherit_id="website_sale.shop_product_buttons" name="TIT Product Card Buttons">
+    <xpath expr="//button[@name='add_to_cart']" position="before">
+        <span class="tit-step tit-card-qty">
+            <button type="button" data-step="-1" t-attf-aria-label="{{product.name}} 수량 줄이기">−</button>
+            <output>1</output>
+            <button type="button" data-step="1" t-attf-aria-label="{{product.name}} 수량 늘리기">+</button>
+        </span>
+    </xpath>
+    <xpath expr="//button[@name='add_to_cart']/span" position="replace">
+        <span class="o_label">담기</span>
+    </xpath>
+    <xpath expr="//a[contains(@t-att-href, '_get_contact_us_url')]" position="replace">
+        <a t-if="website._tit_price_locked()" class="btn btn-secondary o_wsale_product_btn_primary" href="/web/login?redirect=/shop">로그인</a>
+        <a t-else="" class="btn btn-outline-secondary o_wsale_product_btn_primary" t-att-href="website._get_contact_us_url(product.with_context(display_default_code=False).display_name)">가격 문의</a>
+    </xpath>
+</template>
+
+</odoo>

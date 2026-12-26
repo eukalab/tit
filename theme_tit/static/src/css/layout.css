@@ -1,0 +1,127 @@
+/* 모든 페이지 공통: 버튼, 머리글, 바닥글, 로그인 */
+#wrapwrap{--px:clamp(20px,3.9vw,72px);letter-spacing:-.01em;word-break:keep-all}
+#wrapwrap .btn{font-weight:700}
+#wrapwrap .btn-primary{--btn-color:#131416;--btn-hover-color:#131416;--btn-active-color:#131416;--btn-disabled-color:#131416;--btn-hover-bg:#FF7330;--btn-hover-border-color:#FF7330}
+#wrapwrap .btn-outline-secondary{background:#fff;border:1.5px solid #131416;color:#131416}
+#wrapwrap .btn-outline-secondary:hover{background:#F3F3F2}
+.tit-help{display:block;font-size:15px;color:#55595F}
+
+/* 머리글 */
+header#top{box-shadow:none!important;border:0!important}
+header#top .navbar{--navbar-color:currentColor;min-height:76px;padding-block:10px;box-shadow:none!important;border:0}
+header#top .navbar .o_main_nav,header#top .navbar .nav-link{color:inherit}
+header#top .o_main_nav{min-height:56px;align-items:center;align-content:center;padding-inline:var(--px)!important;max-width:none}
+header#top .navbar-brand{display:flex;align-items:center;padding:0;margin-right:44px!important}
+header#top .navbar-brand img{width:auto;height:28px;max-height:28px;object-fit:contain}
+header#top .o_header_mobile .navbar-brand{margin-right:0!important}
+header#top .top_menu{gap:30px}
+header#top .top_menu .nav-link{padding:12px 0!important;font-weight:600;font-size:16px;color:inherit;background:none!important}
+header#top .top_menu .nav-link:hover,header#top .top_menu .nav-link.active[href="/shop"]{color:#FF7A38}
+header#top .o_nav_link_btn{border:0!important;color:inherit!important;padding:12px 8px!important;font-weight:600}
+.tit-h-join,.tit-h-shop,.tit-h-login{list-style:none}
+.tit-h-join a,.tit-h-shop a,.tit-h-login a{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:23px;font-weight:700;text-decoration:none;white-space:nowrap}
+.tit-h-join a{background:#FF5A0A;color:#131416!important}
+.tit-h-shop,.tit-h-login{display:none}
+.o_wsale_my_cart a{display:inline-flex!important;align-items:center;gap:9px;height:46px;padding:0 20px!important;border:0!important;border-radius:23px!important;background:#FF5A0A!important;color:#131416!important;font-weight:700;white-space:nowrap}
+.o_wsale_my_cart .my_cart_quantity{position:static!important;order:3;margin:0!important;padding:0;background:none!important;color:inherit;font-size:inherit;line-height:inherit;top:0}
+.o_wsale_my_cart a>div{display:contents}
+.o_wsale_my_cart .oi{width:auto;font-size:20px}
+
+/* 홈: 첫 화면 위에 겹친 머리글 */
+#wrapwrap.o_header_overlay header#top:not(.o_header_affixed) .o_main_nav{min-height:94px}
+#wrapwrap.o_header_overlay header#top:not(.o_header_affixed) .navbar{min-height:114px;background:transparent!important;color:#131416}
+#wrapwrap.o_header_overlay header#top:not(.o_header_affixed) .nav-link{color:inherit}
+#wrapwrap.o_header_overlay header#top:not(.o_header_affixed) .navbar-brand img{filter:brightness(0) invert(8%)}
+.o_header_overlay header#top .navbar-brand img{height:34px;max-height:34px}
+.o_header_overlay header#top .top_menu .nav-link{font-weight:700}
+.o_header_overlay header#top .top_menu .nav-item:has(>a[href="/shop"]){display:none}
+.o_header_overlay header#top .o_header_standard .tit-h-shop{display:block}
+.tit-lights-off #wrapwrap.o_header_overlay header#top:not(.o_header_affixed) .navbar{color:#DCD8D4!important}
+.tit-lights-off #wrapwrap.o_header_overlay header#top:not(.o_header_affixed) .navbar-brand img{filter:none}
+.o_header_overlay header#top .tit-h-shop{display:block}
+.o_header_overlay header#top .tit-h-shop a{background:#131416;color:#fff!important}
+@media (min-width:992px){
+.o_header_overlay header#top #o_main_nav>ul:last-child{gap:4px!important;padding:6px!important;border-radius:30px;background:#fff;color:#131416}
+.o_header_overlay header#top #o_main_nav>ul:last-child .nav-link{color:#131416!important;font-weight:700;padding-inline:16px!important}
+.o_header_overlay header#top .tit-h-join a{background:none;padding-inline:16px}
+}
+@media (min-width:992px) and (max-width:1199px){
+header#top .top_menu{gap:18px}
+header#top .navbar-brand{margin-right:24px!important}
+}
+@media (max-width:991px){
+header#top .tit-h-login{display:block}
+.o_header_overlay header#top .tit-h-login a{background:#fff;color:#131416!important;padding:0 16px}
+header#top .tit-h-login a{color:inherit}
+.o_header_overlay header#top .o_header_mobile .navbar-brand img{height:20px}
+header#top .navbar-toggler-icon{width:26px}
+header#top #top_menu_collapse_mobile{background:#131416;color:#fff}
+header#top #top_menu_collapse_mobile .nav-link,header#top #top_menu_collapse_mobile .o_nav_link_btn{color:#fff!important}
+#top_menu_collapse_mobile .btn-close{filter:invert(1) brightness(2)}
+#top_menu_collapse_mobile .top_menu{gap:0}
+header#top #top_menu_collapse_mobile .top_menu .nav-link{padding:14px 16px!important;font-size:18px}
+#top_menu_collapse_mobile .tit-h-join a{width:100%}
+#top_menu_collapse_mobile .o_nav_link_btn{border:1.5px solid currentColor!important;border-radius:23px;margin-bottom:4px}
+}
+@media (max-width:480px){.tit-cart-text{display:none}.o_wsale_my_cart a{padding:0 14px!important}.o_header_overlay header#top .tit-h-shop a,.o_header_overlay header#top .tit-h-login a{height:40px;padding:0 11px;font-size:15px}}
+
+/* 바닥글 */
+#footer.tit-footer{background:#131416;color:#A3A8AE}
+.tit-footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 40px;padding:34px 0 40px;margin:0 var(--px);font-size:14.5px}
+.o_header_overlay .tit-footer-row{border-top:1px solid #34383D}
+#footer .tit-footer-row a{color:#fff;text-decoration:underline}
+
+/* 안쪽 페이지 공통 */
+.tit-page,.o_website_sale_checkout main,.o_website_sale_checkout #wrap{background:#ECEDEC;color:#131416}
+.tit-page h1{margin:0;font-weight:800;font-size:clamp(34px,3.6vw,54px);line-height:1.15;letter-spacing:-.035em}
+.tit-page h2{margin:0;font-weight:800;font-size:clamp(24px,2.1vw,30px);line-height:1.25;letter-spacing:-.03em}
+.tit-card{border-radius:20px;background:#fff;color:#131416;padding:clamp(22px,2.3vw,32px)}
+
+/* 로그인 */
+.tit-login{display:flex;flex-wrap:wrap;min-height:760px}
+.tit-login-art{position:relative;flex:1 1 560px;min-height:260px;overflow:hidden;background:#FF5A0A}
+.tit-login-art img{position:absolute;right:-13%;top:0;width:auto;max-width:none;height:100%;min-height:520px}
+.tit-login-art p{position:absolute;left:var(--px);top:60px;margin:0;font-weight:800;font-size:clamp(34px,3.6vw,60px);line-height:1.14;letter-spacing:-.045em;color:#fff}
+.tit-login-form{flex:1 1 440px;display:flex;flex-direction:column;justify-content:center;padding:56px clamp(20px,6vw,110px);background:#fff}
+.tit-login-title{margin:0 0 24px;font-weight:800;font-size:clamp(32px,3vw,44px);line-height:1.15;letter-spacing:-.035em}
+.tit-login .oe_website_login_container form{max-width:none;margin:0;padding:0}
+.tit-login .form-label,.tit-login .col-form-label{font-weight:600;font-size:15px}
+.tit-login .form-control{min-height:52px;font-size:16px;border:1.5px solid #C9CBCC}
+.tit-login .oe_login_buttons .btn-primary{min-height:58px;border-color:#131416;background:#131416;color:#fff;font-size:18px}
+.tit-login-join{margin-top:34px;padding-top:26px;border-top:1px solid #DFE0E0}
+.tit-login-join p{margin:0 0 14px;font-weight:600}
+.tit-login-join .btn{min-height:52px;display:flex;align-items:center;justify-content:center}
+/* 회원가입은 /signup 신청서로만 받음 */
+.tit-login a[href^="/web/signup"]{display:none}
+
+/* 거래처 회원가입 */
+.tit-signup{padding:52px var(--px) 88px}
+.tit-signup-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px 64px}
+.tit-signup-intro{flex:1 1 320px;min-width:0}
+.tit-signup-intro p{margin:16px 0 28px;max-width:24em;font-size:17px;color:#3F4349}
+.tit-signup-intro ol{list-style:none;margin:0;padding:0;max-width:400px}
+.tit-signup-intro li{display:flex;gap:16px;padding:16px 0;border-top:1px solid #C9CBCC;color:#55595F}
+.tit-signup-intro li:first-child{border-top:1.5px solid #131416}
+.tit-signup-intro li b{width:14px;font-weight:800;font-size:20px;line-height:1.3;color:#131416}
+.tit-signup-intro li strong{font-weight:700;color:#131416}
+.tit-signup .s_website_form{flex:2 1 620px;min-width:0;padding:0}
+.tit-signup form{display:grid;gap:20px}
+.tit-signup form.d-none{display:none}
+.tit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.tit-fields .full{grid-column:1/-1}
+.tit-fields.tight{gap:0;margin-top:8px}
+.tit-signup label{display:block;width:auto;margin-bottom:6px;font-weight:600;font-size:15px}
+.tit-signup label small{font-weight:400;color:#55595F}
+.tit-signup .form-control,.tit-signup .form-select{min-height:52px;border:1.5px solid #C9CBCC;font-size:16px}
+.tit-signup input[type=file]{padding:14px 16px;border:1.5px dashed #8B8F95;background:#F7F7F6}
+.tit-signup .tit-help{margin-top:6px;font-size:14.5px}
+.tit-signup .tit-check{display:flex;align-items:flex-start;gap:12px;min-height:48px;margin:0;padding:11px 0;font-weight:400;font-size:16px}
+.tit-check input{flex:none;width:22px;height:22px;margin:2px 0 0}
+#wrapwrap .tit-check input{border:1.5px solid #6B7076}
+.tit-check em{font-style:normal;font-weight:600;color:#B83A00}
+.tit-signup .form-check-input:checked{background-color:#131416;border-color:#131416}
+.tit-signup .s_website_form_send{width:100%;min-height:60px;margin-top:14px;display:flex;align-items:center;justify-content:center;font-size:18px}
+#s_website_form_result{display:block;margin-top:10px}
+.tit-done p{margin:14px 0 28px;font-size:18px;color:#3F4349}
+.tit-done .btn{min-height:52px;padding:13px 24px}
+@media (max-width:760px){.tit-login-art p{display:none}.tit-fields{grid-template-columns:minmax(0,1fr)}}

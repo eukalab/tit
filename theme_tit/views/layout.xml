@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- 머리글: Odoo 기본 머리글에 회원가입·구매하기 버튼을 더함 -->
+<template id="header" inherit_id="website.template_header_default" name="TIT Header">
+    <xpath expr="//t[@t-call='portal.user_dropdown']" position="after">
+        <li t-if="website.is_public_user()" class="tit-h-join"><a href="/signup">회원가입</a></li>
+        <li class="tit-h-shop"><a href="/shop">구매하기</a></li>
+    </xpath>
+</template>
+
+<template id="header_mobile" inherit_id="website.template_header_mobile" name="TIT Mobile Header">
+    <xpath expr="//ul[hasclass('o_header_mobile_buttons_wrap')]" position="inside">
+        <li t-if="website.is_public_user()" class="tit-h-login"><a href="/web/login">로그인</a></li>
+        <li class="tit-h-shop"><a href="/shop">구매하기</a></li>
+    </xpath>
+    <xpath expr="//t[@t-call='portal.user_dropdown']" position="after">
+        <li t-if="website.is_public_user()" class="tit-h-join"><a href="/signup">회원가입</a></li>
+    </xpath>
+</template>
+
+<!-- 로그인 전에는 담을 수 없으므로 장바구니를 숨김 -->
+<template id="header_cart_link" inherit_id="website_sale.header_cart_link" name="TIT Header Cart">
+    <xpath expr="//t[@t-set='show_cart']" position="after">
+        <t t-set="show_cart" t-value="show_cart and not website._tit_price_locked()"/>
+    </xpath>
+    <xpath expr="//li[contains(@t-attf-class, 'o_wsale_my_cart')]/a/div" position="after">
+        <span class="tit-cart-text">장바구니</span>
+    </xpath>
+</template>
+
+<!-- 바닥글 -->
+<template id="footer" inherit_id="website.footer_custom" name="TIT Footer">
+    <xpath expr="//div[@id='footer']" position="replace">
+        <div id="footer" class="oe_structure oe_structure_solo text-break tit-footer" t-ignore="true" t-if="not no_footer">
+            <section class="s_text_block" data-snippet="s_text_block" data-name="Text">
+                <div class="tit-footer-row">
+                    <img src="/theme_tit/static/src/img/logo.png" alt="TIT SOLUTION" width="146" height="26"/>
+                    <span>티아이티솔루션 주식회사 · 경기도 김포시 김포한강10로133번길 229호</span>
+                    <span>구매 문의 <a href="tel:010-6339-8071">010-6339-8071</a> · 평일 10:00~17:00</span>
+                    <span>제조 DH라이팅 · 공급 티아이티솔루션</span>
+                </div>
+            </section>
+        </div>
+    </xpath>
+</template>
+
+<!-- 로그인, 비밀번호 재설정, 초대 링크로 들어온 비밀번호 설정 화면 -->
+<template id="login_layout" inherit_id="website.login_layout" name="TIT Login Layout">
+    <xpath expr="//div[hasclass('oe_website_login_container')]" position="replace">
+        <div class="tit-login">
+            <div class="tit-login-art" aria-hidden="true">
+                <img src="/theme_tit/static/src/img/hero-bike-lit.webp" alt=""/>
+                <p>매장에<br/>빛을<br/>채우세요.</p>
+            </div>
+            <div class="tit-login-form">
+                <p class="tit-login-title">거래처 계정</p>
+                <div class="oe_website_login_container" t-out="0"/>
+                <div class="tit-login-join">
+                    <p>아직 거래처가 아니신가요?</p>
+                    <a class="btn btn-primary w-100" href="/signup">거래처 회원가입</a>
+                </div>
+            </div>
+        </div>
+    </xpath>
+</template>
+
+</odoo>

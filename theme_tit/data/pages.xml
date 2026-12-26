@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<record id="page_signup" model="theme.website.page">
+    <field name="url">/signup</field>
+    <field name="view_id" ref="signup"/>
+    <field name="is_published" eval="True"/>
+</record>
+
+<record id="menu_shop" model="theme.website.menu">
+    <field name="name">구매하기</field><field name="url">/shop</field><field name="sequence">10</field>
+</record>
+<record id="menu_stores" model="theme.website.menu">
+    <field name="name">전국 매장</field><field name="url">/#stores</field><field name="sequence">20</field>
+</record>
+<record id="menu_bracket" model="theme.website.menu">
+    <field name="name">적용 차종</field><field name="url">/#bracket</field><field name="sequence">30</field>
+</record>
+<record id="menu_product" model="theme.website.menu">
+    <field name="name">제품</field><field name="url">/#product</field><field name="sequence">40</field>
+</record>
+<record id="menu_register" model="theme.website.menu">
+    <field name="name">튜닝인증 등록</field><field name="url">/#register</field><field name="sequence">50</field>
+</record>
+<record id="menu_contact" model="theme.website.menu">
+    <field name="name">입점 문의</field><field name="url">/#contact</field><field name="sequence">60</field>
+</record>
+
+</odoo>

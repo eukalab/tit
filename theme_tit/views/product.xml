@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- 상품 상세 -->
+<template id="product" inherit_id="website_sale.product" name="TIT Product Page">
+    <xpath expr="//div[@id='wrap']" position="attributes">
+        <attribute name="class" add="tit-page tit-product" separator=" "/>
+        <attribute name="t-att-data-featured">'1' if product.website_size_x > 1 else None</attribute>
+    </xpath>
+    <xpath expr="//div[@id='o_wsale_product_cta_section']" position="before">
+        <t t-call="theme_tit.product_extras"/>
+    </xpath>
+</template>
+
+<!-- '액세서리 상품'에 넣은 상품을 함께 담을 브라켓으로 보여 줌 -->
+<template id="product_extras" name="TIT Product Extras">
+    <t t-set="extras" t-value="product.sudo().accessory_product_ids.filtered(lambda p: p.website_published and p.sale_ok).sorted(lambda p: p.website_sequence).sudo(False)"/>
+    <fieldset t-if="extras" class="tit-extras">
+        <legend>함께 담을 브라켓</legend>
+        <t t-set="locked" t-value="website._tit_price_locked()"/>
+        <label t-foreach="extras" t-as="extra">
+            <t t-set="extra_price" t-value="extra._get_combination_info_variant()['price']"/>
+            <input type="radio" name="tit_extra" t-att-value="extra.id" t-att-data-template="extra.product_tmpl_id.id" t-att-data-price="extra_price" t-att-checked="extra_first"/>
+            <span><strong t-out="extra.name"/><small t-out="extra.description_sale"/></span>
+            <b t-if="not locked">+<t t-out="extra_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/></b>
+        </label>
+        <label>
+            <input type="radio" name="tit_extra" value="" data-price="0"/>
+            <span><strong>브라켓 없이 담기</strong><small>이미 가진 브라켓에 장착</small></span>
+        </label>
+    </fieldset>
+    <div t-if="extras and not website._tit_price_locked()" class="tit-sum"><span>합계</span><strong aria-live="polite" t-att-data-symbol="website.currency_id.symbol" t-att-data-position="website.currency_id.position"/></div>
+</template>
+
+<template id="product_title" inherit_id="website_sale.product_title" name="TIT Product Title">
+    <xpath expr="//h1" position="before">
+        <div t-if="product.website_size_x > 1" class="tit-cert"><img src="/theme_tit/static/src/img/katmo.webp" alt="" width="44" height="44"/>튜닝인증 부품</div>
+    </xpath>
+</template>
+
+<template id="product_price" inherit_id="website_sale.product_price" name="TIT Product Price">
+    <xpath expr="//div[@name='product_price']" position="after">
+        <a t-if="website._tit_price_locked()" class="tit-locked" href="/web/login">로그인 후 공급가 확인</a>
+    </xpath>
+</template>
+
+<template id="cta_wrapper" inherit_id="website_sale.cta_wrapper" name="TIT Product Buttons">
+    <xpath expr="//div[@id='contact_us_wrapper']/a" position="replace">
+        <t t-if="website._tit_price_locked()">
+            <a class="btn btn-secondary flex-grow-1" href="/web/login">로그인</a>
+            <a class="btn btn-primary flex-grow-1" href="/signup">거래처 회원가입</a>
+        </t>
+        <a t-else="" class="btn btn-primary flex-grow-1 w-100" t-att-href="website._get_contact_us_url(combination_info.get('display_name', ''))">가격 문의</a>
+    </xpath>
+</template>
+
+</odoo>

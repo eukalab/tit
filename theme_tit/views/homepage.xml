@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--
+    티아이티솔루션 홈페이지 (원본: 03_tit/docs/Main.dc.html)
+    - 머리글은 Odoo 머리글을 첫 화면 위에 겹쳐서 씀 (메뉴는 웹사이트 편집기에서 수정)
+    - 안개등 켜기/끄기, 매장 지도와 목록, 차종 버튼은 static/src/js/home.js
+    - 매장 데이터는 static/src/js/stores.js
+-->
+<template id="homepage" inherit_id="website.homepage" name="TIT SOLUTION Homepage">
+    <xpath expr="//div[@id='wrap']" position="replace">
+<div id="wrap" class="oe_structure tit-home">
+
+<section class="tit-hero is-lit" data-name="첫 화면">
+    <div class="tit-hero-bike">
+        <div class="tit-beam" aria-hidden="true"/>
+        <img src="/theme_tit/static/src/img/hero-bike.webp" alt="엑셀라이트 LED 안개등을 앞바퀴 양옆에 장착한 검은색 스쿠터" width="906" height="1250" loading="eager"/>
+        <div class="tit-lit" aria-hidden="true"><div>
+            <img src="/theme_tit/static/src/img/hero-bike-lit.webp" alt="" width="906" height="1250" loading="eager"/>
+            <i class="tit-glow-l"/><i class="tit-glow-r"/>
+        </div></div>
+    </div>
+    <div class="tit-hero-copy">
+        <h1>합법으로<br/>더 밝게.</h1>
+        <p>튜닝인증 이륜차 LED 안개등, 엑셀라이트.<br/>가까운 매장에서 바로 장착하세요.</p>
+        <div class="tit-cta">
+            <a class="tit-pill" href="#stores">가까운 매장 찾기
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg></a>
+            <button type="button" class="tit-switch" aria-pressed="true"><span class="tit-track" aria-hidden="true"/><span class="tit-switch-label">안개등 켜짐</span></button>
+        </div>
+    </div>
+</section>
+
+<section class="tit-facts" aria-label="핵심 정보" data-name="핵심 정보">
+    <div><img src="/theme_tit/static/src/img/katmo.webp" alt="KATMO 한국자동차튜닝협회 인증" width="56" height="56"/><span>튜닝인증 부품</span></div>
+    <div><b>IP68</b><span>방수·방진</span></div>
+    <div><b>6000K</b><span>순백색광</span></div>
+    <div><b>1,000lm</b><span>2개 세트</span></div>
+    <div><b>1년</b><span>무상 A/S</span></div>
+</section>
+
+<section id="stores" class="tit-sec tit-dark" aria-labelledby="stores-h" data-name="전국 매장">
+    <h2 id="stores-h">전국 매장, 한눈에.</h2>
+    <div class="tit-stores o_not_editable" contenteditable="false">
+        <div class="tit-tools">
+            <label class="tit-search">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5.5"/><path d="m12.2 12.2 4 4"/></svg>
+                <span class="visually-hidden">매장 검색</span>
+                <input type="search" placeholder="매장명, 동네로 검색"/></label>
+            <button type="button" class="tit-only" aria-pressed="false">취급점만 보기 <b/></button>
+        </div>
+        <div class="tit-chips" role="group" aria-label="지역 선택"/>
+        <div class="tit-stores-body">
+            <div class="tit-map"><t t-call="theme_tit.korea_map"/></div>
+            <aside class="tit-detail" aria-live="polite" hidden="hidden">
+                <div class="tit-st"><i aria-hidden="true"/><span/></div>
+                <strong/>
+                <p/>
+                <div class="tit-detail-cta"><a class="tit-call"/><a class="tit-way" target="_blank" rel="noopener">길찾기</a></div>
+            </aside>
+            <div class="tit-list">
+                <div class="tit-legend"><strong aria-live="polite"/><span class="on"><i aria-hidden="true"/>취급점</span><span><i aria-hidden="true"/>입점 협의 중</span></div>
+                <div class="tit-dir"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="bracket" class="tit-sec tit-light" aria-labelledby="bracket-h" data-name="적용 차종">
+    <h2 id="bracket-h">내 바이크엔 어떤 브라켓?</h2>
+    <div class="tit-models" role="group" aria-label="차종 선택">
+        <button type="button" data-kind="l">PCX</button>
+        <button type="button" data-kind="l">포르자</button>
+        <button type="button" data-kind="t">XMAX</button>
+        <button type="button" data-kind="t">NMAX</button>
+        <button type="button" data-kind="t">TMAX</button>
+        <button type="button" data-kind="t">에어록스</button>
+        <button type="button" data-kind="l">헌터커브</button>
+        <button type="button" data-kind="l">커브 · 벤리</button>
+        <button type="button" data-kind="g">네이키드</button>
+        <button type="button" data-kind="g">엔듀로</button>
+        <button type="button" data-kind="g">크루저</button>
+    </div>
+    <div class="tit-bks">
+        <article class="tit-bk" data-kind="t">
+            <div><h3>T형 휀다 브라켓</h3><p>XMAX 300(22년까지), NMAX 125/155, TMAX 530(DX 제외), 에어록스 125/155</p></div>
+            <img src="/theme_tit/static/src/img/bracket-t-mounted.webp" alt="T형 휀다 브라켓에 결합한 안개등"/>
+        </article>
+        <article class="tit-bk" data-kind="l">
+            <div><h3>축심보(L형) 브라켓</h3><p>PCX 125/150, 포르자 300/350, 헌터커브 125, MSX 125, 몽키 125(인젝션), UHR 125, 커브·벤리·비전 110</p></div>
+            <img src="/theme_tit/static/src/img/bracket-l-mounted.webp" alt="축심보 L형 브라켓에 결합한 안개등"/>
+        </article>
+        <article class="tit-bk" data-kind="g">
+            <div><h3>엔진가드 브라켓</h3><p>엔진가드가 달린 네이키드, 엔듀로, 아메리칸 크루저. 프레임 지름 22~34mm 권장</p></div>
+            <img src="/theme_tit/static/src/img/bracket-guard.webp" alt="엔진가드 브라켓 클램프와 고무 패드, 육각 렌치"/>
+        </article>
+    </div>
+    <p class="tit-note">연식과 커스텀 상태에 따라 달라질 수 있습니다. 장착 전 매장에서 확인하세요.</p>
+    <a class="tit-pill" href="/shop">안개등·브라켓 구매하기</a>
+</section>
+
+<section id="product" class="tit-sec tit-coal" aria-labelledby="product-h" data-name="제품">
+    <h2 id="product-h">켜는 순간, 길이 보입니다.</h2>
+    <div class="tit-compare">
+        <figure><img src="/theme_tit/static/src/img/light-off.webp" alt="기본 전조등만 켠 오토바이, 도로가 거의 보이지 않음"/><figcaption>기본 조명</figcaption></figure>
+        <figure><img src="/theme_tit/static/src/img/light-on.webp" alt="안개등을 켠 오토바이, 도로와 갓길까지 밝게 보임"/><figcaption class="on">안개등 점등</figcaption></figure>
+    </div>
+    <div class="tit-photos">
+        <article><img src="/theme_tit/static/src/img/lamp-mounted.webp" alt=""/><div><h3>비에도, 먼지에도</h3><p>알루미늄 바디, IP68 방수·방진 설계</p></div></article>
+        <article class="wide"><img src="/theme_tit/static/src/img/shop-work.webp" alt=""/><div><h3>장착은 매장에서</h3><p>적용 차종 확인부터 배선, 튜닝인증 등록까지 이어집니다.</p></div></article>
+    </div>
+    <p class="tit-note">일부 이미지는 이해를 돕기 위한 연출 이미지입니다.</p>
+</section>
+
+<section class="tit-sec tit-orange tit-set" aria-labelledby="set-h" data-name="구성품">
+    <img src="/theme_tit/static/src/img/set-box.webp" alt="엑셀라이트 오토바이 LED 안개등 두 개와 제품 상자"/>
+    <div>
+        <h2 id="set-h">한 상자로 끝.</h2>
+        <p>안개등 본체 2개, 브라켓·볼트 세트, 스위치 포함 전원 배선, 사용 설명서, 튜닝인증 홀로그램</p>
+        <table class="tit-spec"><tbody>
+                <tr><th scope="row">전압 / 전력</th><td>DC 11~16V / 10W</td></tr>
+                <tr><th scope="row">밝기</th><td>1,000lm (2개 1세트)</td></tr>
+                <tr><th scope="row">색온도</th><td>6000K 순백색</td></tr>
+                <tr><th scope="row">방수 등급</th><td>IP68</td></tr>
+                <tr><th scope="row">수명</th><td>3,000시간</td></tr>
+        </tbody></table>
+        <a class="tit-pill" href="/shop">공급가로 구매하기</a>
+    </div>
+</section>
+
+<section id="maker" class="tit-sec tit-dark tit-maker" aria-labelledby="maker-h" data-name="제조사">
+    <div>
+        <img src="/theme_tit/static/src/img/excelite.png" alt="EXCELITE" width="260" height="24"/>
+        <h2 id="maker-h">자동차 조명 30년,<br/>DH라이팅 제조.</h2>
+        <p>엑셀라이트는 DH라이팅의 조명 브랜드입니다. 현대·기아에 조명을 공급해 온 제조사가 이륜차 안개등을 만들고, 티아이티솔루션이 전국 매장에 공급합니다.</p>
+        <a class="tit-pill line" href="https://dhlighting.co.kr/kr/" target="_blank" rel="noopener">DH라이팅 홈페이지
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 11 3M4.5 3H11v6.5"/></svg></a>
+    </div>
+    <ol>
+            <li><b>1994</b><span>회사 설립</span></li>
+            <li><b>1999</b><span>자동차용 할로겐 전구 생산 시작</span></li>
+            <li><b>2009</b><span>현대·기아 OEM 공급</span></li>
+            <li><b>2025</b><span>칠천만불 수출의 탑 수상</span></li>
+    </ol>
+</section>
+
+<section id="register" class="tit-sec tit-light" aria-labelledby="reg-h" data-name="튜닝인증 등록">
+    <div class="tit-reg-head">
+        <h2 id="reg-h">사진 7장, 영상 1개.<br/>튜닝인증 등록 끝.</h2>
+        <p>2026년 8월 26일부터 튜닝인증 안개등은 구조변경 승인과 검사가 면제됩니다. 장착한 뒤 아래 자료를 카카오톡 채널 <strong>@엑셀라이트</strong>로 보내 등록을 마치세요.</p>
+    </div>
+    <ol class="tit-reg">
+        <li><span class="orange"><img src="/theme_tit/static/src/img/set-box.webp" alt=""/></span><div><b>1</b> 제품과 인증 스티커</div></li>
+        <li><span><svg aria-hidden="true" width="92" height="112" viewBox="0 0 92 112" fill="none" stroke="#131416" stroke-width="5"><path d="M4 4h58l26 26v78H4z"/><path d="M62 4v26h26M22 52h48M22 68h48M22 84h28"/></svg></span><div><b>2</b> 오토바이 등록증</div></li>
+        <li><img src="/theme_tit/static/src/img/reg-3-front.webp" alt=""/><div><b>3</b> 오토바이 정면</div></li>
+        <li><img src="/theme_tit/static/src/img/reg-4-handle.webp" alt=""/><div><b>4</b> 핸들 너비</div></li>
+        <li><img src="/theme_tit/static/src/img/reg-5-width.webp" alt=""/><div><b>5</b> 안개등 너비</div></li>
+        <li><img src="/theme_tit/static/src/img/reg-6-height.webp" alt=""/><div><b>6</b> 안개등 높이</div></li>
+        <li><img src="/theme_tit/static/src/img/reg-7-headlight.webp" alt=""/><div><b>7</b> 전조등 높이</div></li>
+        <li><span class="black"><svg aria-hidden="true" width="104" height="104" viewBox="0 0 104 104" fill="none" stroke="#fff" stroke-width="5"><circle cx="52" cy="52" r="48"/><path d="M42 33v38l30-19z" fill="#FF5A0A" stroke="none"/></svg></span><div><b>8</b> 스위치 작동·조사각 영상</div></li>
+    </ol>
+</section>
+
+<section id="contact" class="tit-sec tit-dark tit-contact" aria-labelledby="contact-h" data-name="입점 문의">
+    <div>
+        <h2 id="contact-h">우리 동네에도<br/>불을 켜세요.</h2>
+        <p>안개등을 취급할 매장을 찾습니다. 부산, 대구, 울산, 강원, 충북, 경북, 전남, 제주는 첫 매장을 기다리고 있습니다.</p>
+        <a class="tit-pill orange" href="/signup">거래처 회원가입</a>
+    </div>
+    <div>
+        <strong class="tit-kicker">입점·제품 문의</strong>
+        <a class="tit-tel" href="tel:010-6339-8071">010-6339-8071</a>
+        <dl><dt>담당</dt><dd>이희주 팀장</dd><dt>상담</dt><dd>평일 10:00~17:00</dd><dt>카카오톡</dt><dd>채널 @엑셀라이트</dd><dt>이메일</dt><dd><a href="mailto:ywtywt@naver.com">ywtywt@naver.com</a></dd></dl>
+    </div>
+</section>
+
+</div>
+    </xpath>
+</template>
+
+</odoo>

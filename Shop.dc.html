@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>티아이티솔루션 구매하기</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Pretendard Variable';src:url('./assets/895c11d9192814a3e1822f00b71b28d9.woff2') format('woff2');font-weight:45 920;font-display:swap}
+body{margin:0;background:#ECEDEC}
+*{box-sizing:border-box}
+a{color:inherit}a:hover{color:#B83A00}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #131416;outline-offset:2px}
+.dk :focus-visible{outline-color:#fff}
+.dk a:hover{color:#FF7A38}
+.pr{font-variant-numeric:tabular-nums}
+.f{display:block;width:100%;height:52px;padding:0 16px;border:1.5px solid #C9CBCC;border-radius:10px;background:#fff;font-size:16px}
+.f:focus{border-color:#131416;outline:0;box-shadow:0 0 0 1px #131416}
+.f::placeholder{color:#74787E}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:12px;font-weight:700;font-size:16.5px;text-decoration:none;white-space:nowrap}
+.b1{background:#FF5A0A;color:#131416}.b1:hover{background:#FF7330;color:#131416}
+.b2{background:#131416;color:#fff}.b2:hover{background:#2F3237;color:#fff}
+.b3{background:#fff;color:#131416;border:1.5px solid #131416}.b3:hover{background:#F3F3F2;color:#131416}
+.st{display:inline-flex;align-items:center;border:1.5px solid #C9CBCC;border-radius:10px;background:#fff}
+.st button{width:44px;height:44px;border:0;background:none;font-size:20px;line-height:1}
+.st output{min-width:32px;text-align:center;font-weight:700}
+.spec{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0!important}
+.mbar{display:none}
+@media (max-width:760px){.hnav{display:none!important}.hname,.lgt{display:none!important}.mbar{display:flex}.hcta{padding:0 14px!important}.two{grid-template-columns:minmax(0,1fr)!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.6; letter-spacing: -.01em; color: #131416; background: #ECEDEC; word-break: keep-all; overflow-wrap: anywhere">
+<header class="dk" style="background: #131416; color: #fff">
+<div style="display: flex; align-items: center; gap: 44px; min-height: 76px; padding: 10px clamp(20px, 3.9vw, 72px)">
+<a href="Main.dc.html" aria-label="티아이티솔루션 홈" style="display: block; line-height: 0; padding: 10px 0"><img src="./assets/9693ab41d7f357df1d9075eb2ccfe058.png" alt="TIT SOLUTION" style="height: 28px; width: auto"></a>
+<nav class="hnav" aria-label="주 메뉴" style="display: flex; gap: 30px; font-weight: 600; font-size: 16px"><a href="Shop.dc.html" aria-current="page" style="text-decoration: none; padding: 12px 0; color: #FF7A38">구매하기</a><a href="Main.dc.html#stores" style="text-decoration: none; padding: 12px 0; color: #fff">전국 매장</a><a href="Main.dc.html#register" style="text-decoration: none; padding: 12px 0; color: #fff">튜닝인증 등록</a><a href="Main.dc.html#contact" style="text-decoration: none; padding: 12px 0; color: #fff">문의</a></nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 15.5px; white-space: nowrap">
+<sc-if value="{{ login }}" hint-placeholder-val="{{ true }}"><span class="hname" style="color: #C9CCD0">거래처 회원</span><button type="button" class="hname" onClick="{{ logout }}" style="min-height: 44px; border: 0; background: none; color: #fff; font-weight: 600">로그아웃</button><a href="Checkout.dc.html" class="hcta" style="display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 23px; background: #FF5A0A; color: #131416; text-decoration: none; font-weight: 700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1.5 2.5h2.6l2.2 10.2h9.2l2-7.2H5"></path><circle cx="7.6" cy="16.6" r="1.3"></circle><circle cx="14.4" cy="16.6" r="1.3"></circle></svg>장바구니 {{ tot.count }}</a></sc-if>
+<sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}"><a href="Login.dc.html" style="padding: 12px 0; color: #fff; text-decoration: none">로그인</a><a href="Signup.dc.html" class="hcta" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 23px; background: #FF5A0A; color: #131416; text-decoration: none; font-weight: 700">회원가입</a></sc-if>
+</div>
+</div>
+</header>
+<main style="padding: 52px clamp(20px, 3.9vw, 72px) 88px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 22px 40px">
+<h1 style="margin: 0; font-weight: 800; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.15; letter-spacing: -.035em">구매하기</h1>
+<label style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-weight: 600">장착할 차종
+<select class="f" value="{{ model }}" onChange="{{ onModel }}" style="width: 300px; max-width: 100%; font-weight: 600">
+<option value="">차종을 고르면 맞는 브라켓 표시</option>
+<sc-for list="{{ models }}" as="m" hint-placeholder-count="14"><option value="{{ m.name }}">{{ m.name }}</option></sc-for>
+</select></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px; margin-top: 32px">
+<div style="flex: 999 1 600px; min-width: 0; display: grid; gap: 20px">
+<article style="display: flex; flex-wrap: wrap; border-radius: 20px; overflow: hidden; background: #FF5A0A">
+<a href="Product.dc.html" aria-label="엑셀라이트 LED 안개등 상세 보기" style="flex: 1 1 340px; display: grid; place-items: center; padding: 28px 20px 28px 32px"><img src="./assets/bfb7bc93d9a6fe32d8212027b397b7c5.webp" alt="안개등 두 개와 제품 상자" style="width: 100%; max-width: 470px; height: auto"></a>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(28px, 2.5vw, 36px); line-height: 1.2; letter-spacing: -.035em"><a href="Product.dc.html" style="color: #131416; text-decoration: none">엑셀라이트<br>LED 안개등</a></h2>
+<p style="margin: 0; font-weight: 500">좌우 2개 1세트. 스위치 포함 배선, 사용 설명서, 튜닝인증 홀로그램</p>
+<sc-for list="{{ lampCard }}" as="p" hint-placeholder-count="1">
+<sc-if value="{{ p.show }}" hint-placeholder-val="{{ true }}"><div class="pr" style="font-weight: 800; font-size: 32px; line-height: 1.2; letter-spacing: -.03em">{{ p.won }}</div></sc-if><sc-if value="{{ p.lock }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 700; font-size: 16px">로그인 후 공급가 확인</div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><sc-if value="{{ p.show }}" hint-placeholder-val="{{ true }}"><div class="st"><button type="button" onClick="{{ p.dec }}" aria-label="{{ p.name }} 수량 줄이기">−</button><output class="pr">{{ p.qty }}</output><button type="button" onClick="{{ p.inc }}" aria-label="{{ p.name }} 수량 늘리기">+</button></div><button type="button" class="btn b2" onClick="{{ p.add }}">담기</button></sc-if><sc-if value="{{ p.lock }}" hint-placeholder-val="{{ false }}"><a href="Login.dc.html" class="btn b2">로그인</a></sc-if><a href="Product.dc.html" style="padding: 12px 4px; color: #131416; font-weight: 700">상세 보기</a></div>
+</sc-for>
+</div>
+</article>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{ brackets }}" as="p" hint-placeholder-count="4">
+<article style="display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: {{ p.ring }}">
+<div style="position: relative; height: 210px; display: grid; place-items: center; padding: 18px">
+<sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="max-width: 78%; max-height: 174px; width: auto; height: auto"></sc-if>
+<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><span style="display: grid; place-items: center; width: 100%; height: 100%; border-radius: 12px; background: #ECEDEC; color: #55595F; font-weight: 600">[바 브라켓 사진]</span></sc-if>
+<sc-if value="{{ p.fit }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 16px; top: 16px; padding: 4px 12px; border-radius: 14px; background: #FF5A0A; font-weight: 700; font-size: 14px">이 차종에 맞아요</span></sc-if>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 4px 24px 24px">
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; line-height: 1.35; letter-spacing: -.025em">{{ p.name }}</h2>
+<p style="flex: 1; margin: 0; font-size: 15px; line-height: 1.5; color: #55595F">{{ p.desc }}</p>
+<sc-if value="{{ p.show }}" hint-placeholder-val="{{ true }}"><div class="pr" style="font-weight: 800; font-size: 24px; line-height: 1.2; letter-spacing: -.03em">{{ p.won }}</div></sc-if><sc-if value="{{ p.lock }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 700; font-size: 16px">로그인 후 공급가 확인</div></sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 6px"><sc-if value="{{ p.buy }}" hint-placeholder-val="{{ true }}"><div class="st"><button type="button" onClick="{{ p.dec }}" aria-label="{{ p.name }} 수량 줄이기">−</button><output class="pr">{{ p.qty }}</output><button type="button" onClick="{{ p.inc }}" aria-label="{{ p.name }} 수량 늘리기">+</button></div><button type="button" class="btn b2" onClick="{{ p.add }}" style="min-height: 47px; padding: 0 22px">담기</button></sc-if><sc-if value="{{ p.ask }}" hint-placeholder-val="{{ false }}"><a href="Main.dc.html#contact" class="btn b3" style="min-height: 47px; flex: 1">가격 문의</a></sc-if></div>
+</div>
+</article>
+</sc-for>
+</div>
+<section aria-labelledby="set-h" style="border-radius: 20px; background: #fff; padding: 28px 28px 14px">
+<h2 id="set-h" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em">안개등과 브라켓 한 번에 담기</h2>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0">
+<sc-for list="{{ sets }}" as="s" hint-placeholder-count="3">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 14px 0; border-top: 1px solid #DFE0E0"><span style="flex: 1 1 260px"><strong style="font-weight: 700; font-size: 17px">{{ s.name }}</strong><br><span style="color: #55595F; font-size: 15px">{{ s.desc }}</span></span><span class="pr" style="font-weight: 700; font-size: 18px">{{ s.won }}</span><sc-if value="{{ s.login }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn b3" onClick="{{ s.add }}" style="min-height: 46px; padding: 0 20px">세트 담기</button></sc-if></li>
+</sc-for>
+</ul>
+</section>
+</div>
+<aside aria-label="장바구니 요약" style="flex: 1 1 340px; min-width: 0; position: sticky; top: 20px; border-radius: 20px; background: #fff; padding: 26px">
+<sc-if value="{{ login }}" hint-placeholder-val="{{ true }}">
+<h2 aria-live="polite" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em">장바구니 <span class="pr" style="color: #B83A00">{{ tot.count }}</span></h2>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 16px 0 0; color: #55595F">담은 상품이 없습니다. 상품에서 수량을 고르고 담기를 누르세요.</p></sc-if>
+<ul style="list-style: none; margin: 14px 0 18px; padding: 0">
+<sc-for list="{{ lines }}" as="c" hint-placeholder-count="2">
+<li style="padding: 16px 0; border-bottom: 1px solid #DFE0E0"><div style="display: flex; justify-content: space-between; gap: 12px"><strong style="font-weight: 600">{{ c.name }}</strong><span class="pr" style="font-weight: 700; white-space: nowrap">{{ c.won }}</span></div><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px"><div class="st"><button type="button" onClick="{{ c.dec }}" aria-label="{{ c.name }} 수량 줄이기">−</button><output class="pr">{{ c.qty }}</output><button type="button" onClick="{{ c.inc }}" aria-label="{{ c.name }} 수량 늘리기">+</button></div><button type="button" onClick="{{ c.del }}" style="min-height: 44px; padding: 0 6px; border: 0; background: none; color: #55595F; font-size: 15px; text-decoration: underline">삭제</button></div></li>
+</sc-for>
+</ul>
+<dl class="pr" style="display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; font-size: 15.5px">
+<dt style="color: #55595F">공급가액</dt><dd style="margin: 0; text-align: right">{{ tot.goods }}</dd>
+<dt style="color: #55595F">부가세 10%</dt><dd style="margin: 0; text-align: right">{{ tot.vat }}</dd>
+<dt style="color: #55595F">배송비</dt><dd style="margin: 0; text-align: right">{{ tot.ship }}</dd>
+</dl>
+<div class="pr" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid #131416"><span style="font-weight: 700">총 결제금액</span><strong style="font-weight: 800; font-size: 26px; letter-spacing: -.03em">{{ tot.total }}</strong></div>
+<a href="Checkout.dc.html" class="btn b1" style="width: 100%; min-height: 58px; margin-top: 20px; font-size: 18px">주문하기</a>
+</sc-if>
+<sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em">거래처 전용 구매</h2>
+<p style="margin: 12px 0 20px; color: #3F4349">사업자 확인을 마친 거래처는 공급가로 바로 주문할 수 있습니다.</p>
+<div style="display: grid; gap: 10px"><a href="Login.dc.html" class="btn b2">로그인</a><a href="Signup.dc.html" class="btn b1">거래처 회원가입</a></div>
+</sc-if>
+</aside>
+</div>
+<p style="margin: 28px 0 0; font-size: 15px; color: #55595F">표시 가격은 거래처 공급가이며 부가세 별도입니다. 브라켓에는 안개등이 포함되지 않습니다.</p>
+</main>
+<footer class="dk" style="background: #131416; color: #A3A8AE; padding: 34px clamp(20px, 3.9vw, 72px) 40px; font-size: 14.5px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px"><span>티아이티솔루션 주식회사 · 경기도 김포시 김포한강10로133번길 229호</span><span>구매 문의 <a href="tel:010-6339-8071" style="color: #fff">010-6339-8071</a> · 평일 10:00~17:00</span></div>
+</footer>
+<sc-if value="{{ login }}" hint-placeholder-val="{{ true }}"><div class="mbar" style="position: sticky; bottom: 0; z-index: 3; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #fff; border-top: 1.5px solid #131416"><span class="pr" style="line-height: 1.3"><span style="font-size: 14px; color: #55595F">장바구니 {{ tot.count }}</span><br><strong style="font-weight: 800; font-size: 19px">{{ tot.total }}</strong></span><a href="Checkout.dc.html" class="btn b1">주문하기</a></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"loggedIn":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1991}}'>
+const store = {
+get(k, d) { try { const v = JSON.parse(localStorage.getItem('tit-' + k)); return v === null ? d : v; } catch (e) { return d; } },
+set(k, v) { try { localStorage.setItem('tit-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+// 공급가(원, 부가세 별도). null이면 '가격 문의'로 표시됩니다.
+const PRODUCTS = [
+{ id: 'lamp', name: '엑셀라이트 LED 안개등', unit: '좌우 2개 1세트', price: 150000, img: './assets/65c8bfc98db3c5fc085919da13b931ce.webp' },
+{ id: 'l', name: '축심보(L형) 브라켓', unit: '1세트', price: 10000, img: './assets/9d1eda2173caa593d19164e64348b144.webp' },
+{ id: 't', name: 'T형 휀다 브라켓', unit: '1세트', price: 35000, img: './assets/65ed65eeb9e1929c188dc1e84cf43ed4.webp' },
+{ id: 'g', name: '엔진가드 브라켓', unit: '1세트', price: 35000, img: './assets/842ffab95343b90057a9692cf7f7ffe8.webp' },
+{ id: 'bar', name: '바 브라켓', unit: '1세트', price: null, img: '' }
+];
+const SHIPPING = 3000;
+const FIRST_CART = { lamp: 2, l: 2 };
+const won = (n) => n.toLocaleString('ko-KR') + '원';
+const byId = (id) => PRODUCTS.find((p) => p.id === id);
+const sum = (cart) => {
+const goods = Object.keys(cart).reduce((a, k) => a + (byId(k).price || 0) * cart[k], 0);
+const vat = Math.round(goods * 0.1), ship = goods ? SHIPPING : 0;
+return { goods: won(goods), vat: won(vat), ship: won(ship), total: won(goods + vat + ship), count: Object.values(cart).reduce((a, b) => a + b, 0) };
+};
+const MODELS = [['PCX 125/150','l'],['포르자 300/350','l'],['헌터커브 125','l'],['MSX 125','l'],['몽키 125 (인젝션)','l'],['UHR 125','l'],['커브 · 벤리 · 비전 110','l'],['XMAX 300 (22년까지)','t'],['NMAX 125/155','t'],['TMAX 530 (DX 제외)','t'],['에어록스 125/155','t'],['네이키드 (엔진가드 장착)','g'],['엔듀로 (엔진가드 장착)','g'],['아메리칸 크루저 (순정 엔진가드)','g']];
+const DESC = { l: 'PCX, 포르자, 헌터커브, MSX, 커브 계열', t: 'XMAX, NMAX, TMAX, 에어록스', g: '네이키드, 엔듀로, 크루저. 프레임 22~34mm', bar: '핸들바나 봉에 고정하는 방식' };
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { out: store.get('out', false), model: '', cart: store.get('cart', FIRST_CART), q: { lamp: 1, l: 1, t: 1, g: 1, bar: 1 } };
+}
+setCart(f) { const cart = { ...this.state.cart }; f(cart); Object.keys(cart).forEach((k) => { if (cart[k] < 1) delete cart[k]; }); store.set('cart', cart); this.setState({ cart }); }
+renderVals() {
+const st = this.state, login = (this.props.loggedIn ?? true) && !st.out, fit = (MODELS.find((m) => m[0] === st.model) || [])[1];
+const card = (p) => ({ ...p, desc: DESC[p.id], won: p.price === null ? '가격 문의' : won(p.price), show: login && p.price !== null, lock: !login, buy: login && p.price !== null, ask: login && p.price === null, hasImg: !!p.img, noImg: !p.img, fit: fit === p.id, ring: fit === p.id ? '0 0 0 3px #FF5A0A' : 'none', qty: st.q[p.id],
+inc: () => this.setState({ q: { ...this.state.q, [p.id]: this.state.q[p.id] + 1 } }), dec: () => this.setState({ q: { ...this.state.q, [p.id]: Math.max(1, this.state.q[p.id] - 1) } }),
+add: () => { this.setCart((c) => { c[p.id] = (c[p.id] || 0) + this.state.q[p.id]; }); this.setState({ q: { ...this.state.q, [p.id]: 1 } }); } });
+return {
+login, guest: !login, logout: () => { store.set('out', true); this.setState({ out: true }); },
+model: st.model, onModel: (e) => this.setState({ model: e.target.value }), models: MODELS.map((m) => ({ name: m[0] })),
+lampCard: [card(PRODUCTS[0])], brackets: PRODUCTS.slice(1).map(card),
+sets: [['l', 'PCX · 포르자 · 커브용'], ['t', 'XMAX · NMAX용'], ['g', '네이키드 · 크루저용']].map(([k, n]) => ({ login, name: n + ' 세트', desc: '안개등 1세트 + ' + byId(k).name, won: login ? won(byId('lamp').price + byId(k).price) : '로그인 후 확인', add: () => this.setCart((c) => { c.lamp = (c.lamp || 0) + 1; c[k] = (c[k] || 0) + 1; }) })),
+lines: PRODUCTS.filter((p) => st.cart[p.id]).map((p) => ({ name: p.name, qty: st.cart[p.id], won: won(p.price * st.cart[p.id]), inc: () => this.setCart((c) => { c[p.id] += 1; }), dec: () => this.setCart((c) => { c[p.id] -= 1; }), del: () => this.setCart((c) => { delete c[p.id]; }) })),
+empty: !Object.keys(st.cart).length, tot: sum(st.cart)
+};
+}
+}
+</script>
+</body>
+</html>

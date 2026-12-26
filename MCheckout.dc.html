@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>티아이티솔루션 주문서 모바일</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Pretendard Variable';src:url('./assets/895c11d9192814a3e1822f00b71b28d9.woff2') format('woff2');font-weight:45 920;font-display:swap}
+body{margin:0;background:#ECEDEC}
+*{box-sizing:border-box}
+a{color:inherit}a:hover{color:#B83A00}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #131416;outline-offset:2px}
+.dk :focus-visible{outline-color:#fff}
+.dk a:hover{color:#FF7A38}
+.pr{font-variant-numeric:tabular-nums}
+.f{display:block;width:100%;height:52px;padding:0 16px;border:1.5px solid #C9CBCC;border-radius:10px;background:#fff;font-size:16px}
+.f:focus{border-color:#131416;outline:0;box-shadow:0 0 0 1px #131416}
+.f::placeholder{color:#74787E}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:12px;font-weight:700;font-size:16.5px;text-decoration:none;white-space:nowrap}
+.b1{background:#FF5A0A;color:#131416}.b1:hover{background:#FF7330;color:#131416}
+.b2{background:#131416;color:#fff}.b2:hover{background:#2F3237;color:#fff}
+.b3{background:#fff;color:#131416;border:1.5px solid #131416}.b3:hover{background:#F3F3F2;color:#131416}
+.st{display:inline-flex;align-items:center;border:1.5px solid #C9CBCC;border-radius:10px;background:#fff}
+.st button{width:44px;height:44px;border:0;background:none;font-size:20px;line-height:1}
+.st output{min-width:32px;text-align:center;font-weight:700}
+.spec{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0!important}
+.mbar{display:none}
+@media (max-width:760px){.hnav{display:none!important}.hname,.lgt{display:none!important}.mbar{display:flex}.hcta{padding:0 14px!important}.two{grid-template-columns:minmax(0,1fr)!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.6; letter-spacing: -.01em; color: #131416; background: #ECEDEC; word-break: keep-all; overflow-wrap: anywhere">
+<header class="dk" style="background: #131416; color: #fff">
+<div style="display: flex; align-items: center; gap: 44px; min-height: 76px; padding: 10px clamp(20px, 3.9vw, 72px)">
+<a href="Mobile.dc.html" aria-label="티아이티솔루션 홈" style="display: block; line-height: 0; padding: 10px 0"><img src="./assets/9693ab41d7f357df1d9075eb2ccfe058.png" alt="TIT SOLUTION" style="height: 28px; width: auto"></a>
+<nav class="hnav" aria-label="주 메뉴" style="display: flex; gap: 30px; font-weight: 600; font-size: 16px"><a href="MShop.dc.html" aria-current="page" style="text-decoration: none; padding: 12px 0; color: #FF7A38">구매하기</a><a href="Mobile.dc.html#stores" style="text-decoration: none; padding: 12px 0; color: #fff">전국 매장</a><a href="Mobile.dc.html#register" style="text-decoration: none; padding: 12px 0; color: #fff">튜닝인증 등록</a><a href="Mobile.dc.html#contact" style="text-decoration: none; padding: 12px 0; color: #fff">문의</a></nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 15.5px; white-space: nowrap">
+<a href="MShop.dc.html" class="hname" style="padding: 12px 0; color: #fff; text-decoration: none">상품 목록</a><a href="MCheckout.dc.html" class="hcta" style="display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 23px; background: #FF5A0A; color: #131416; text-decoration: none; font-weight: 700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1.5 2.5h2.6l2.2 10.2h9.2l2-7.2H5"></path><circle cx="7.6" cy="16.6" r="1.3"></circle><circle cx="14.4" cy="16.6" r="1.3"></circle></svg>장바구니 {{ cartN }}</a>
+</div>
+</div>
+</header>
+<main style="padding: 52px clamp(20px, 3.9vw, 72px) 88px">
+<sc-if value="{{ ordering }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-weight: 800; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.15; letter-spacing: -.035em">주문서</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px; margin-top: 32px">
+<div style="flex: 999 1 600px; min-width: 0; display: grid; gap: 20px">
+<section aria-labelledby="c1" style="border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px)"><h2 id="c1" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em">주문 상품</h2>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 18px; color: #55595F">담은 상품이 없습니다.</p><a href="MShop.dc.html" class="btn b2">상품 고르러 가기</a></sc-if>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0">
+<sc-for list="{{ lines }}" as="c" hint-placeholder-count="2">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 12px; padding: 18px 0; border-top: 1px solid #DFE0E0"><span style="flex: none; display: grid; place-items: center; width: 92px; height: 76px; border-radius: 12px; background: #fff; margin-right: 6px; border: 1px solid #DFE0E0"><img src="{{ c.img }}" alt="" style="max-width: 74px; max-height: 60px; width: auto; height: auto"></span><span style="flex: 1 1 180px"><strong style="font-weight: 700; font-size: 17px">{{ c.name }}</strong><br><span class="pr" style="font-size: 15px; color: #55595F">{{ c.unit }} · {{ c.each }}</span></span><div class="st"><button type="button" onClick="{{ c.dec }}" aria-label="{{ c.name }} 수량 줄이기">−</button><output class="pr">{{ c.qty }}</output><button type="button" onClick="{{ c.inc }}" aria-label="{{ c.name }} 수량 늘리기">+</button></div><span class="pr" style="min-width: 104px; text-align: right; font-weight: 700; font-size: 18px">{{ c.won }}</span><button type="button" onClick="{{ c.del }}" aria-label="{{ c.name }} 삭제" style="width: 44px; height: 44px; border: 0; background: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#55595F" stroke-width="2"><path d="m2 2 12 12M14 2 2 14"></path></svg></button></li>
+</sc-for>
+</ul></section>
+<section aria-labelledby="c2" style="border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px)"><h2 id="c2" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 18px">받는 곳</h2>
+<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div style="min-width: 0"><label for="shop" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">매장명</label><input class="f" id="shop" name="shop" type="text" placeholder="가입한 매장명이 자동으로 들어갑니다" autocomplete="organization"></div><div style="min-width: 0"><label for="tel" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">받는 분 연락처</label><input class="f" id="tel" name="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel"></div><div style="grid-column: 1 / -1; min-width: 0"><label for="addr" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">배송 주소</label><input class="f" id="addr" name="addr" type="text" placeholder="도로명 주소" autocomplete="street-address"></div><div style="grid-column: 1 / -1; min-width: 0"><label for="memo" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">배송 메모 <span style="font-weight: 400; color: #55595F">(선택)</span></label><input class="f" id="memo" name="memo" type="text" placeholder="예: 부재 시 매장 앞에 놓아 주세요"></div></div></section>
+<section aria-labelledby="c3" style="border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px)"><h2 id="c3" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 18px">결제 방법</h2>
+<div role="group" aria-label="결제 방법 선택" class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; gap: 10px">
+<sc-for list="{{ pays }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.active }}" style="display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 18px; border: 0; border-radius: 12px; background: #fff; text-align: left; box-shadow: {{ p.ring }}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; border: {{ p.dot }} #131416"></span><span style="line-height: 1.4"><strong style="font-weight: 700">{{ p.name }}</strong><br><span style="font-size: 14.5px; color: #55595F">{{ p.desc }}</span></span></button></sc-for>
+</div>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 14px; font-weight: 600"><input type="checkbox" checked="{{ tax }}" onChange="{{ onTax }}" style="width: 22px; height: 22px; accent-color: #131416">세금계산서 발행</label>
+<sc-if value="{{ tax }}" hint-placeholder-val="{{ true }}"><div style="min-width: 0"><label for="taxmail" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">계산서 받을 이메일</label><input class="f" id="taxmail" name="taxmail" type="email" placeholder="tax@example.com" autocomplete="email"></div></sc-if></section>
+</div>
+<aside aria-label="결제 금액" style="flex: 1 1 340px; min-width: 0; position: sticky; top: 20px; border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px)"><h2 style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 18px">결제 금액</h2>
+<dl class="pr" style="display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; font-size: 15.5px">
+<dt style="color: #55595F">공급가액</dt><dd style="margin: 0; text-align: right">{{ tot.goods }}</dd>
+<dt style="color: #55595F">부가세 10%</dt><dd style="margin: 0; text-align: right">{{ tot.vat }}</dd>
+<dt style="color: #55595F">배송비</dt><dd style="margin: 0; text-align: right">{{ tot.ship }}</dd>
+</dl>
+<div class="pr" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid #131416"><span style="font-weight: 700">총 결제금액</span><strong style="font-weight: 800; font-size: 26px; letter-spacing: -.03em">{{ tot.total }}</strong></div>
+<button type="button" class="btn b1" onClick="{{ submit }}" style="width: 100%; min-height: 60px; margin-top: 22px; font-size: 18px">{{ payLabel }}</button>
+<p style="margin: 14px 0 0; font-size: 14.5px; color: #55595F">주문하면 티아이티솔루션이 재고를 확인하고 출고합니다.</p></aside>
+</div>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 680px; margin: 0 auto; border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px); padding: clamp(28px, 4vw, 56px)"><h1 style="margin: 0; font-weight: 800; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.15; letter-spacing: -.035em">주문이 접수됐습니다.</h1><p style="margin: 14px 0 28px; font-size: 18px; color: #3F4349">{{ doneText }}</p>
+<dl class="pr" style="display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; font-size: 15.5px">
+<dt style="color: #55595F">공급가액</dt><dd style="margin: 0; text-align: right">{{ tot.goods }}</dd>
+<dt style="color: #55595F">부가세 10%</dt><dd style="margin: 0; text-align: right">{{ tot.vat }}</dd>
+<dt style="color: #55595F">배송비</dt><dd style="margin: 0; text-align: right">{{ tot.ship }}</dd>
+</dl>
+<div class="pr" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid #131416"><span style="font-weight: 700">총 결제금액</span><strong style="font-weight: 800; font-size: 26px; letter-spacing: -.03em">{{ tot.total }}</strong></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px"><a href="MShop.dc.html" class="btn b2">더 구매하기</a><a href="Mobile.dc.html" class="btn b3">홈으로</a></div></section>
+</sc-if>
+</main>
+<footer class="dk" style="background: #131416; color: #A3A8AE; padding: 34px clamp(20px, 3.9vw, 72px) 40px; font-size: 14.5px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px"><span>티아이티솔루션 주식회사 · 경기도 김포시 김포한강10로133번길 229호</span><span>구매 문의 <a href="tel:010-6339-8071" style="color: #fff">010-6339-8071</a> · 평일 10:00~17:00</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2208}}'>
+const store = {
+get(k, d) { try { const v = JSON.parse(localStorage.getItem('tit-' + k)); return v === null ? d : v; } catch (e) { return d; } },
+set(k, v) { try { localStorage.setItem('tit-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+// 공급가(원, 부가세 별도). null이면 '가격 문의'로 표시됩니다.
+const PRODUCTS = [
+{ id: 'lamp', name: '엑셀라이트 LED 안개등', unit: '좌우 2개 1세트', price: 150000, img: './assets/65c8bfc98db3c5fc085919da13b931ce.webp' },
+{ id: 'l', name: '축심보(L형) 브라켓', unit: '1세트', price: 10000, img: './assets/9d1eda2173caa593d19164e64348b144.webp' },
+{ id: 't', name: 'T형 휀다 브라켓', unit: '1세트', price: 35000, img: './assets/65ed65eeb9e1929c188dc1e84cf43ed4.webp' },
+{ id: 'g', name: '엔진가드 브라켓', unit: '1세트', price: 35000, img: './assets/842ffab95343b90057a9692cf7f7ffe8.webp' },
+{ id: 'bar', name: '바 브라켓', unit: '1세트', price: null, img: '' }
+];
+const SHIPPING = 3000;
+const FIRST_CART = { lamp: 2, l: 2 };
+const won = (n) => n.toLocaleString('ko-KR') + '원';
+const byId = (id) => PRODUCTS.find((p) => p.id === id);
+const sum = (cart) => {
+const goods = Object.keys(cart).reduce((a, k) => a + (byId(k).price || 0) * cart[k], 0);
+const vat = Math.round(goods * 0.1), ship = goods ? SHIPPING : 0;
+return { goods: won(goods), vat: won(vat), ship: won(ship), total: won(goods + vat + ship), count: Object.values(cart).reduce((a, b) => a + b, 0) };
+};
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { cart: store.get('cart', FIRST_CART), pay: 'bank', tax: true, done: false }; }
+setCart(f) { const cart = { ...this.state.cart }; f(cart); Object.keys(cart).forEach((k) => { if (cart[k] < 1) delete cart[k]; }); store.set('cart', cart); this.setState({ cart }); }
+renderVals() {
+const st = this.state, empty = !Object.keys(st.cart).length;
+return {
+ordering: !st.done, done: st.done, cartN: st.done ? 0 : sum(st.cart).count, empty, tot: sum(st.cart), tax: st.tax, onTax: () => this.setState({ tax: !this.state.tax }),
+lines: PRODUCTS.filter((p) => st.cart[p.id]).map((p) => ({ ...p, qty: st.cart[p.id], each: won(p.price), won: won(p.price * st.cart[p.id]), inc: () => this.setCart((c) => { c[p.id] += 1; }), dec: () => this.setCart((c) => { c[p.id] -= 1; }), del: () => this.setCart((c) => { delete c[p.id]; }) })),
+pays: [['bank', '계좌이체', '주문 후 입금 계좌를 안내합니다'], ['card', '신용카드', '사업자 카드로 바로 결제']].map(([k, name, desc]) => ({ name, desc, active: st.pay === k, ring: st.pay === k ? 'inset 0 0 0 2px #131416' : 'inset 0 0 0 1.5px #D3D5D5', dot: st.pay === k ? '6px solid' : '1.5px solid', pick: () => this.setState({ pay: k }) })),
+payLabel: st.pay === 'card' ? '카드로 결제하기' : '주문하기',
+submit: () => { if (!empty) { store.set('cart', {}); this.setState({ done: true }); } },
+doneText: st.pay === 'card' ? '카드 결제가 끝났습니다. 출고되면 송장 번호를 보내 드립니다.' : '입금 계좌를 문자로 보내 드립니다. 입금이 확인되면 출고합니다.'
+};
+}
+}
+</script>
+</body>
+</html>

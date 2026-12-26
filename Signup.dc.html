@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>티아이티솔루션 회원가입</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Pretendard Variable';src:url('./assets/895c11d9192814a3e1822f00b71b28d9.woff2') format('woff2');font-weight:45 920;font-display:swap}
+body{margin:0;background:#ECEDEC}
+*{box-sizing:border-box}
+a{color:inherit}a:hover{color:#B83A00}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #131416;outline-offset:2px}
+.dk :focus-visible{outline-color:#fff}
+.dk a:hover{color:#FF7A38}
+.pr{font-variant-numeric:tabular-nums}
+.f{display:block;width:100%;height:52px;padding:0 16px;border:1.5px solid #C9CBCC;border-radius:10px;background:#fff;font-size:16px}
+.f:focus{border-color:#131416;outline:0;box-shadow:0 0 0 1px #131416}
+.f::placeholder{color:#74787E}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:12px;font-weight:700;font-size:16.5px;text-decoration:none;white-space:nowrap}
+.b1{background:#FF5A0A;color:#131416}.b1:hover{background:#FF7330;color:#131416}
+.b2{background:#131416;color:#fff}.b2:hover{background:#2F3237;color:#fff}
+.b3{background:#fff;color:#131416;border:1.5px solid #131416}.b3:hover{background:#F3F3F2;color:#131416}
+.st{display:inline-flex;align-items:center;border:1.5px solid #C9CBCC;border-radius:10px;background:#fff}
+.st button{width:44px;height:44px;border:0;background:none;font-size:20px;line-height:1}
+.st output{min-width:32px;text-align:center;font-weight:700}
+.spec{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0!important}
+.mbar{display:none}
+@media (max-width:760px){.hnav{display:none!important}.hname,.lgt{display:none!important}.mbar{display:flex}.hcta{padding:0 14px!important}.two{grid-template-columns:minmax(0,1fr)!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.6; letter-spacing: -.01em; color: #131416; background: #ECEDEC; word-break: keep-all; overflow-wrap: anywhere">
+<header class="dk" style="background: #131416; color: #fff">
+<div style="display: flex; align-items: center; gap: 44px; min-height: 76px; padding: 10px clamp(20px, 3.9vw, 72px)">
+<a href="Main.dc.html" aria-label="티아이티솔루션 홈" style="display: block; line-height: 0; padding: 10px 0"><img src="./assets/9693ab41d7f357df1d9075eb2ccfe058.png" alt="TIT SOLUTION" style="height: 28px; width: auto"></a>
+<nav class="hnav" aria-label="주 메뉴" style="display: flex; gap: 30px; font-weight: 600; font-size: 16px"><a href="Shop.dc.html" style="text-decoration: none; padding: 12px 0; color: #fff">구매하기</a><a href="Main.dc.html#stores" style="text-decoration: none; padding: 12px 0; color: #fff">전국 매장</a><a href="Main.dc.html#register" style="text-decoration: none; padding: 12px 0; color: #fff">튜닝인증 등록</a><a href="Main.dc.html#contact" style="text-decoration: none; padding: 12px 0; color: #fff">문의</a></nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 15.5px; white-space: nowrap">
+<a href="Login.dc.html" style="padding: 12px 0; color: #fff; text-decoration: none">로그인</a>
+</div>
+</div>
+</header>
+<main style="padding: 52px clamp(20px, 3.9vw, 72px) 88px">
+<sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 64px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h1 style="margin: 0; font-weight: 800; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.15; letter-spacing: -.035em">거래처<br>회원가입</h1>
+<p style="margin: 16px 0 28px; max-width: 24em; font-size: 17px; color: #3F4349">오토바이 매장과 정비업체를 위한 사업자 회원입니다. 승인되면 공급가로 구매할 수 있습니다.</p>
+<ol style="list-style: none; margin: 0; padding: 0; max-width: 400px">
+<li style="display: flex; gap: 16px; padding: 16px 0; border-top: 1.5px solid #131416"><strong style="font-weight: 800; font-size: 20px; line-height: 1.3; width: 14px">1</strong><span><strong style="font-weight: 700">가입 신청</strong><br><span style="color: #55595F">매장 정보와 사업자등록증 제출</span></span></li>
+<li style="display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #C9CBCC"><strong style="font-weight: 800; font-size: 20px; line-height: 1.3; width: 14px">2</strong><span><strong style="font-weight: 700">사업자 확인</strong><br><span style="color: #55595F">티아이티솔루션이 확인 후 승인 안내</span></span></li>
+<li style="display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #C9CBCC"><strong style="font-weight: 800; font-size: 20px; line-height: 1.3; width: 14px">3</strong><span><strong style="font-weight: 700">구매 시작</strong><br><span style="color: #55595F">공급가 확인, 주문, 세금계산서 발행</span></span></li>
+</ol>
+</div>
+<div style="flex: 2 1 620px; min-width: 0; display: grid; gap: 20px">
+<section aria-labelledby="s1" style="border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px)"><h2 id="s1" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 18px">로그인 정보</h2><div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div style="grid-column: 1 / -1; min-width: 0"><label for="email" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">이메일</label><input class="f" id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email"></div><div style="min-width: 0"><label for="pw1" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">비밀번호</label><input class="f" id="pw1" name="pw1" type="password" placeholder="8자 이상" autocomplete="new-password"></div><div style="min-width: 0"><label for="pw2" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">비밀번호 확인</label><input class="f" id="pw2" name="pw2" type="password" placeholder="한 번 더 입력" autocomplete="new-password"></div></div></section>
+<section aria-labelledby="s2" style="border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px)"><h2 id="s2" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 18px">매장 정보</h2><div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div style="min-width: 0"><label for="biz" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">상호(매장명)</label><input class="f" id="biz" name="biz" type="text" placeholder="사업자등록증의 상호" autocomplete="organization"></div><div style="min-width: 0"><label for="ceo" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">대표자명</label><input class="f" id="ceo" name="ceo" type="text" placeholder="대표자 이름" autocomplete="name"></div><div style="min-width: 0"><label for="bizno" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">사업자등록번호</label><input class="f" id="bizno" name="bizno" type="text" placeholder="000-00-00000" inputmode="numeric"></div>
+<div style="min-width: 0"><label for="kind" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">업종</label><select class="f" id="kind"><option>오토바이 판매·정비</option><option>자동차 정비</option><option>배달대행</option><option>용품 유통</option><option>기타</option></select></div>
+<div style="min-width: 0"><label for="mobile" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">담당자 휴대폰</label><input class="f" id="mobile" name="mobile" type="tel" placeholder="010-0000-0000" autocomplete="tel"></div><div style="min-width: 0"><label for="phone" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">매장 전화 <span style="font-weight: 400; color: #55595F">(선택)</span></label><input class="f" id="phone" name="phone" type="tel" placeholder="지역번호 포함"></div><div style="grid-column: 1 / -1; min-width: 0"><label for="saddr" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">매장 주소</label><input class="f" id="saddr" name="saddr" type="text" placeholder="도로명 주소" autocomplete="street-address"></div>
+<div style="grid-column: 1 / -1"><label for="doc" style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px">사업자등록증</label><input id="doc" type="file" accept="image/*,.pdf" style="display: block; width: 100%; padding: 16px; border: 1.5px dashed #8B8F95; border-radius: 10px; background: #F7F7F6"><p style="margin: 6px 0 0; font-size: 14.5px; color: #55595F">사진 또는 PDF 파일</p></div></div></section>
+<section aria-labelledby="s3" style="border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px)"><h2 id="s3" style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 8px">약관 동의</h2>
+<label style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 0"><input type="checkbox" checked="{{ terms }}" onChange="{{ onterms }}" style="flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #131416"><span>이용약관 동의 <span style="color: #B83A00; font-weight: 600">(필수)</span></span></label><label style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 0"><input type="checkbox" checked="{{ priv }}" onChange="{{ onpriv }}" style="flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #131416"><span>개인정보 수집·이용 동의 <span style="color: #B83A00; font-weight: 600">(필수)</span></span></label><label style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 0"><input type="checkbox" style="flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #131416"><span>홈페이지 전국 매장 지도에 매장명, 주소, 매장 전화 공개 <span style="color: #55595F; font-weight: 600">(선택)</span></span></label><label style="display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 0"><input type="checkbox" style="flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #131416"><span>신제품·행사 소식 문자 받기 <span style="color: #55595F; font-weight: 600">(선택)</span></span></label>
+<button type="button" class="btn b1" onClick="{{ submit }}" style="width: 100%; min-height: 60px; margin-top: 14px; font-size: 18px">가입 신청하기</button>
+<p aria-live="polite" style="min-height: 26px; margin: 10px 0 0; font-weight: 600; color: #B83A00">{{ msg }}</p></section>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 680px; margin: 0 auto; border-radius: 20px; background: #fff; padding: clamp(22px, 2.3vw, 32px); padding: clamp(28px, 4vw, 56px)"><h1 style="margin: 0; font-weight: 800; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.15; letter-spacing: -.035em">가입 신청을 받았습니다.</h1><p style="margin: 14px 0 28px; font-size: 18px; color: #3F4349">사업자 확인이 끝나면 담당자 휴대폰으로 승인 안내를 보내 드립니다. 승인 전에도 상품은 볼 수 있습니다.</p><div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="Shop.dc.html" class="btn b2">상품 둘러보기</a><a href="Main.dc.html" class="btn b3">홈으로</a></div></section>
+</sc-if>
+</main>
+<footer class="dk" style="background: #131416; color: #A3A8AE; padding: 34px clamp(20px, 3.9vw, 72px) 40px; font-size: 14.5px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px"><span>티아이티솔루션 주식회사 · 경기도 김포시 김포한강10로133번길 229호</span><span>구매 문의 <a href="tel:010-6339-8071" style="color: #fff">010-6339-8071</a> · 평일 10:00~17:00</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1694}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { terms: false, priv: false, done: false, msg: '' }; }
+renderVals() {
+const st = this.state;
+return { form: !st.done, done: st.done, msg: st.msg, terms: st.terms, priv: st.priv, onterms: () => this.setState({ terms: !this.state.terms, msg: '' }), onpriv: () => this.setState({ priv: !this.state.priv, msg: '' }),
+submit: () => this.setState(this.state.terms && this.state.priv ? { done: true } : { msg: '필수 약관 두 가지에 동의하면 신청할 수 있습니다.' }) };
+}
+}
+</script>
+</body>
+</html>
